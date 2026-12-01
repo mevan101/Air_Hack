@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-16T20:30:00Z",
+  "generatedAt": "2026-12-01T10:30:00Z",
   "title": "Design System: Air Hackathon 2027",
   "extensions": {
     "colorMeta": {
@@ -22,7 +22,7 @@
     ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "UI feedback and state changes, 160 to 240 ms." },
-      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement such as the breathing orb and the airship turning." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement such as the breathing orb, the particle airship turning and formation morphs." },
       { "name": "ease-arrive", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one authored entrance: headline characters and hero copy." },
       { "name": "press", "value": "scale(0.96) 160ms", "purpose": "Every pressable control." }
     ],

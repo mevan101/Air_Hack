@@ -24,9 +24,9 @@ For any agent or person picking up this repo (written for Devin; Claude Code con
 ## Open work (good next tasks)
 
 1. **Real-device performance.** Only checked under software WebGL. Measure FPS on a mid-range Android phone; if it's under 50 fps, lower `ROWS` or point size on small screens.
-2. **Live data check.** Every test used mocked Open-Meteo responses. Load the page normally and confirm the readings, the 48-hour columns and the AQI number come from the real API.
-3. **`DESIGN.md` is out of date.** It describes the earlier smog-sky build, not the particle system. Update the Overview, Elevation & Depth and Components sections to match `index.html`.
-4. **Share image.** `og.png` still shows the earlier skyline build. Regenerate it at 1200×630 from the particle hero.
+2. ~~**Live data check.**~~ Done 2026-12-01: against the real Open-Meteo API the live bar, the particle AQI numeral (98, Moderate) and the 48 hourly columns all render from real data, with no console errors.
+3. ~~**`DESIGN.md` is out of date.**~~ Done: it now describes the particle system.
+4. ~~**Share image.**~~ Done: `og.png` is the particle hero at 1200×630.
 5. **Ideas, only if they keep the page honest and fast:** denser or bolder hero, a particle transition on the command palette's "Blow the particles apart", a touch-drag vacuum on phones.
 
 ## Ground rules for changes

@@ -1,6 +1,6 @@
 ---
 name: Air Hackathon 2027
-description: A dark, precise product page whose product is Dhaka's live air.
+description: A dark, precise product page drawn entirely in particles of Dhaka's live air.
 colors:
   bg: "#08090a"
   bg-raised: "#0e0f11"
@@ -99,7 +99,7 @@ components:
 
 ## Overview
 
-The category standard played straight, at the craft level of Linear, Vercel and Apple product pages: one near-black world, one typeface, hairline structure. The "product" on show is Dhaka's live air. A full-screen WebGL sky (a layered Dhaka skyline under smog whose density comes from the live PM2.5 reading) sits behind the hero and the pinned 48-hour section; every other section is opaque `bg`. The page refuses neon glows, gradient blobs, glass cards, countdowns, sponsor walls and eyebrow labels.
+The category standard played straight, at the craft level of Linear, Vercel and Apple product pages: one near-black world, one typeface, hairline structure. The "product" on show is Dhaka's live air, and the whole page is drawn in it. A single full-screen WebGL2 canvas holds one cloud of PM2.5 particles (65,536, or 32,768 on small or low-core devices). The same particles reform, section by section, into the hero smog and a particle airship, the live AQI numeral, the lungs ring, the 48-hour columns, the problem-tab figures, the 2027 plan and the closing Bangla line. How dense the hero smog is follows the live PM2.5 reading. The page refuses neon glows, gradient blobs, glass cards, countdowns, sponsor walls and eyebrow labels.
 
 ## Colors
 
@@ -113,11 +113,20 @@ Mona Sans for every Latin line, using its width axis for display (`font-stretch`
 
 ## Layout
 
-A 1200 px column with a fluid gutter. Every section after the hero is one or two screens tall with generous block padding (`section`). Data sits in a 12-column hairline grid inside a rounded panel: cells are separated by 1 px rules, never by gaps or shadows. The hero is exactly one viewport: headline upper left, the airship in the right half below the moon, and a live readings bar pinned to its bottom edge. The 48-hour section is 400 vh with a sticky viewport. Below 1000 px, grids collapse to one column and the tab list becomes three horizontal tabs. Below 720 px, the live bar becomes a 3-cell grid (AQI, PM2.5, WHO multiple) with Pause as its own row.
+A 1200 px column with a fluid gutter, drawn over the fixed particle canvas. Every section after the hero is one or two screens tall with generous block padding (`section`). Data sits in a 12-column hairline grid inside a rounded panel: cells are separated by 1 px rules, never by gaps or shadows. The hero is exactly one viewport: headline upper left, the particle airship drifting across the right half, and a live readings bar pinned to its bottom edge. The 48-hour section is 400 vh with a sticky viewport; on phones the airship flies below the headline. Below 1000 px, grids collapse to one column and the tab list becomes three horizontal tabs. Below 720 px, the live bar becomes a 3-cell grid (AQI, PM2.5, WHO multiple) with Pause as its own row.
 
 ## Elevation & Depth
 
-Depth comes from the WebGL sky and from surface steps (`bg` → `bg-raised` → `bg-raised-2`), not from shadows. The only shadows are on floating UI: the command menu (0 24px 64px -16px black 70 %) and the example alert card. The nav gains a blurred `bg` at 82 % only once the page scrolls, for legibility over the sky.
+Depth comes from the particle field and from surface steps (`bg` → `bg-raised` → `bg-raised-2`), not from shadows. Particles are additively blended, so dense areas read brighter, and they sit behind all text. Sections whose formation shows through (the tab panels) keep a transparent background once the particle engine is running. The only shadows are on floating UI: the command menu (0 24px 64px -16px black 70 %) and the example alert card. The nav gains a blurred `bg` at 82 % only once the page scrolls, for legibility over the particles.
+
+## Particle system
+
+- **One cloud, many formations.** Each visual is a formation: target positions in an RGBA32F texture, one 256-wide block of rows per formation. Formations are drawn into a 2D canvas and sampled from its filled pixels. Pixel colour picks the particle type: smog amber, ink, WHO mint, live AQI band, airship hull, airship lights.
+- **Anchored to layout.** Every formation is placed on a DOM element's live rect (`.fx-aqi`, `#lungs`, `#day-svg`, the tab panels, `.fx-2027`, `.bn`), so particles track the layout while scrolling and resizing.
+- **Scroll morphs, not cuts.** Scroll position mixes two formations in the vertex shader with a plateau ease, so each section holds its shape while it is on screen and particles travel only between sections. No per-particle CPU work.
+- **Colour still encodes data.** Amber specks are PM2.5; the AQI numeral takes the live EPA band colour; in the 48-hour chart past hours are amber, forecast hours ink, and the WHO limit is a dotted mint line.
+- **Interaction.** The pointer vacuums particles away and a click sends a blast. When the hero is idle, a slow autopilot clears a patch of air on its own.
+- **Fallbacks.** Without WebGL2 the page adds no `fx` class and static DOM versions of each figure show instead.
 
 ## Shapes
 
@@ -127,16 +136,16 @@ Radii: `s` 6 px for small boxes, `m` 10 px for menu rows, `l` 16 px for panels a
 
 - **Buttons:** primary is solid `ink` on `bg`, ghost is a hairline pill. Both are 44 px tall, press to `scale(0.96)` in 160 ms, and change colour on hover only for `(hover: hover) and (pointer: fine)`. Labels are Title Case, following Vercel's Web Interface Guidelines.
 - **Live readings bar:** hairline cells, label in `label` style over a 15 px value, with the global Pause control at the end.
-- **Data panel:** the hairline grid described in Layout; the big AQI figure is a proportional 9rem numeral.
+- **Data panel:** the hairline grid described in Layout. The big AQI figure is a particle numeral in the live band colour, with a proportional 9rem DOM numeral as the fallback.
 - **Tabs:** ARIA tabs with arrow keys and Home/End. Selection is shown by `bg-raised-2` plus `ink`; on mobile, by a 2 px bottom rule. Each tab carries a title and a one-line description, never a label above it.
 - **Timeline:** a hairline with three markers; the current stage's marker is filled `ink`, and the rest are outlined with `ink-2` headings.
 - **Command menu (Cmd/Ctrl+K):** a native dialog with combobox and listbox semantics. It opens and closes with no animation because it is keyboard-triggered.
-- **Motion:** one authored entrance (the sky resolves from black and headline characters rise in sequence, 22 ms apart, ease `cubic-bezier(0.16, 1, 0.3, 1)`). The statement lights word by word with scroll; the 48-hour scrub drives the sky. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
+- **Motion:** one authored entrance (the particles resolve from black and headline characters rise in sequence, 22 ms apart, ease `cubic-bezier(0.16, 1, 0.3, 1)`). The statement lights word by word with scroll; the 48-hour scrub moves a marker through 48 particle columns, one per hour. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
-- Do let live data drive the visuals (sky density, chart, alert copy). Don't use demonstration numbers without labelling them illustrative.
-- Do keep colour for data. Don't add accent colour to decoration, gradients outside the WebGL sky, or glows.
+- Do let live data drive the visuals (particle density, AQI numeral, 48-hour columns, alert copy). Don't use demonstration numbers without labelling them illustrative.
+- Do keep colour for data. Don't add accent colour to decoration, gradients, or glows. Particles carry data colours only.
 - Do separate grid cells with hairlines. Don't use cards-in-cards or drop shadows on in-page panels.
 - Don't put eyebrow or kicker labels above headings, or a coloured side stripe on selected items.
 - Don't animate keyboard-triggered UI, and don't gate meaning on motion; every animated state also has a static cue.
