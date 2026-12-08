@@ -1,16 +1,17 @@
 # Air Hackathon 2027
 
-Website for [airhackathon.com](https://airhackathon.com): an open-innovation challenge on air quality in Dhaka, run by Cedar Initiative.
-
-A single static page (`index.html`), no build step. It deploys to GitHub Pages from `main` through `.github/workflows/deploy.yml`.
+Website for [airhackathon.com](https://airhackathon.com): an open-innovation challenge on air quality in Dhaka, run by [Cedar Initiative](https://cedar-initiative.org).
 
 ## How it works
 
-- **Design:** a dark product page at Linear/Vercel/Apple craft, built through the Impeccable workflow. `PRODUCT.md` holds the product facts, `DESIGN.md` the design system, and `.impeccable/surfaces/` the direction contract.
-- **The sky:** a WebGL Dhaka skyline (layered, with water tanks and a minaret) under smog whose density comes from the live PM2.5 reading. The pointer thins the smog, and clicking the sky fires a purifier pulse. An airship flies the Cedar Initiative livery; you can drag and throw it.
-- **Live data:** [Open-Meteo](https://open-meteo.com) air-quality and weather APIs, refreshed every 10 minutes. It feeds the readings bar, the data panel, the breath counter, the pinned 48-hour scrub (the sky follows each hour), the forecast chart and the example alert.
-- **Controls:** the Cmd/Ctrl+K command menu, opt-in city sound tied to wind speed, and a Pause button that stops all motion. `prefers-reduced-motion` starts the page paused.
+- One static page, `index.html`, with no build step. Run it locally with `python3 -m http.server` and open http://localhost:8000.
+- Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. Only `index.html`, `og.png`, `favicon.svg`, `assets/`, `CNAME` and `.nojekyll` are published.
+- Live data comes from the [Open-Meteo](https://open-meteo.com) air-quality and weather APIs (Copernicus CAMS model), refreshed every 10 minutes. No API key is needed.
+- The visuals are one WebGL2 particle field. The particles reshape into each section's figure as you scroll: the live AQI, the breath counter, the 48-hour chart, the problem figures, the 2027 plan. Without WebGL2 the page shows plain HTML versions instead.
+- Motion can be paused from the readings bar, and the page starts paused for people who have reduced motion turned on.
 
 ## Editing
 
-Copy lives in plain HTML in `index.html`. Update the 2027 plan once dates and venue are confirmed, and keep `PRODUCT.md` in step.
+- Copy lives in plain HTML in `index.html`.
+- `PRODUCT.md` lists what is and isn't decided about the event. Dates, venue, format, prizes and partners are not set yet; the page says so instead of guessing. Update both files when that changes.
+- `DESIGN.md` describes the colours, type and components.

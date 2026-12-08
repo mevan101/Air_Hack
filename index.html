@@ -13,7 +13,6 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#08090a">
   <script>
-    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('has-intro'); } catch (e) {}
     document.documentElement.classList.add('js');
   </script>
   <title>Air Hackathon 2027 · Hack the air Dhaka breathes</title>
@@ -51,7 +50,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600&display=swap&text=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%B2%20%E0%A6%AC%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B8">
 
   <style>
-    /* ═══════════════════════════════════════════ TOKENS
+    /* Tokens
        One dark world. Colour only ever encodes data: AQI bands, WHO-safe mint, smog amber. */
     :root {
       color-scheme: dark;
@@ -83,7 +82,7 @@
       --r-s: 6px; --r-m: 10px; --r-l: 16px; --r-pill: 999px;
     }
 
-    /* ═══════════════════════════════════════════ BASE */
+    /* Base */
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; }
     html {
@@ -113,7 +112,7 @@
     .skip { position: fixed; left: var(--gutter); top: 10px; z-index: 100; padding: 10px 14px; border-radius: var(--r-s); background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; translate: 0 -200%; &:focus-visible { translate: 0 0; } }
     html.still *, html.still *::before, html.still *::after { animation-play-state: paused !important; }
 
-    /* ═══════════════════════════════════════════ CONTROLS */
+    /* Controls */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid transparent;
@@ -145,22 +144,12 @@
     .link-u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line-3); transition: text-decoration-color 160ms ease; }
     @media (hover: hover) and (pointer: fine) { .link-u:hover { text-decoration-color: currentColor; } }
 
-    /* ═══════════════════════════════════════════ INTRO (once per session) */
-    .intro { display: none; }
-    .has-intro .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 90; background: var(--bg); transition: opacity 600ms var(--ease-out); cursor: pointer; }
-    .intro.go { opacity: 0; pointer-events: none; }
-    .intro-inner { display: grid; justify-items: center; gap: 18px; }
-    .intro-mark { font: 600 1rem/1 var(--font); letter-spacing: -0.01em; }
-    .intro-bar { width: 160px; height: 1px; background: var(--line-2); overflow: hidden; }
-    .intro-bar i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; scale: var(--p, 0) 1; transition: scale 200ms linear; }
-    .intro-txt { font-size: 0.8125rem; color: var(--ink-2); }
-
-    /* ═══════════════════════════════════════════ STAGE */
+    /* Stage */
     #fx { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100lvh; background: var(--bg); }
     main, footer { position: relative; z-index: 1; }
     .solid { position: relative; z-index: 1; }
 
-    /* ═══════════════════════════════════════════ PARTICLE WORLD */
+    /* Particle canvas */
     .grid { background: rgb(14 15 17 / 0.9); }
     .tabs { background: transparent; }
     .tablist, .panel-body { background: rgb(14 15 17 / 0.9); }
@@ -183,7 +172,7 @@
       .fx-2027 { position: relative; top: 0; width: 100%; margin-bottom: 16px; }
     }
 
-    /* ═══════════════════════════════════════════ NAV */
+    /* Nav */
     .nav {
       position: fixed; inset: 0 0 auto; z-index: 40; height: calc(var(--nav-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
       border-bottom: 1px solid transparent;
@@ -196,14 +185,8 @@
     .nav ul { display: flex; gap: 4px; list-style: none; padding: 0; }
     .nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.875rem; }
     .nav-end { display: flex; align-items: center; gap: 8px; }
-    .cmdk { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); cursor: pointer; font-size: 0.875rem; transition: color 160ms ease, border-color 160ms ease; }
-    @media (hover: hover) and (pointer: fine) { .cmdk:hover { color: var(--ink); border-color: var(--line-3); } }
-    #sound .i-on { display: none; }
-    #sound[aria-pressed="true"] { color: var(--ink); }
-    #sound[aria-pressed="true"] .i-on { display: block; }
-    #sound[aria-pressed="true"] .i-off { display: none; }
 
-    /* ═══════════════════════════════════════════ HERO */
+    /* Hero */
     .hero { position: relative; height: 100svh; min-height: 620px; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); padding-top: var(--nav-h); isolation: isolate; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: linear-gradient(90deg, rgb(8 9 10 / 0.72) 0%, rgb(8 9 10 / 0.35) 45%, transparent 70%), linear-gradient(rgb(8 9 10 / 0.6), transparent 25%); }
@@ -212,11 +195,9 @@
       font-size: clamp(3rem, 1.4rem + 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.038em; font-weight: 620; font-stretch: 104%;
       max-width: 13ch;
     }
-    .ch { display: inline-block; white-space: pre; }
-    .w { display: inline-block; white-space: nowrap; }
     @media (prefers-reduced-motion: no-preference) {
-      .js .hero h1 .ch { opacity: 0; translate: 0 0.35em; filter: blur(6px); }
-      .ready .hero h1 .ch { transition: opacity 700ms var(--ease-arrive), translate 800ms var(--ease-arrive), filter 700ms var(--ease-arrive); transition-delay: calc(var(--i) * 22ms + 120ms); opacity: 1; translate: 0 0; filter: blur(0); }
+      .js .hero h1 { opacity: 0; translate: 0 12px; }
+      .ready .hero h1 { transition: opacity 700ms var(--ease-arrive), translate 700ms var(--ease-arrive); transition-delay: 150ms; opacity: 1; translate: 0 0; }
       .js .rise { opacity: 0; translate: 0 10px; }
       .ready .rise { transition: opacity 700ms var(--ease-arrive), translate 700ms var(--ease-arrive); transition-delay: var(--d, 600ms); opacity: 1; translate: 0 0; }
     }
@@ -246,13 +227,13 @@
     .still .still-btn .i-pause { display: none; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--band); flex: none; }
 
-    /* ═══════════════════════════════════════════ SECTIONS */
+    /* Sections */
     .sec { padding-block: clamp(96px, 14vh, 160px); border-top: 1px solid var(--line); }
     .sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(40px, 6vh, 64px); }
     .sec-head h2 { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-stretch: 104%; }
     .sec-head p { color: var(--ink-2); font-size: 1.125rem; max-width: 54ch; }
 
-    /* ── Statement: words light up as you read down ── */
+    /* Statement: words light up as you read down */
     .statement { padding-block: clamp(120px, 22vh, 220px); }
     .statement p:first-child { font-size: clamp(1.75rem, 1.1rem + 2.5vw, 3.25rem); line-height: 1.2; letter-spacing: -0.028em; font-weight: 560; font-stretch: 102%; max-width: 24ch; }
     .statement .wd { transition: color 200ms linear; }
@@ -260,9 +241,10 @@
     .js .statement .wd.on { color: var(--ink); }
     .js .statement .wd.on.num-hi { color: var(--smog); }
     @media (prefers-reduced-motion: reduce) { .js .statement .wd { color: var(--ink); } .js .statement .wd.num-hi { color: var(--smog); } }
+    .no-air .fx-aqi-cap { visibility: hidden; }
     .statement-src { margin-top: 28px; font-size: 0.8125rem; color: var(--ink-2); }
 
-    /* ── Live air: a hairline grid ── */
+    /* Live air: a hairline grid */
     .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-l); overflow: clip; background: var(--bg-1); }
     .g { padding: clamp(20px, 2.4vw, 32px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
     .g-aqi { grid-column: span 5; grid-row: span 2; display: grid; align-content: space-between; gap: 32px; }
@@ -291,7 +273,7 @@
     .air-status:empty { display: none; }
     .src { font-size: 0.8125rem; color: var(--ink-2); max-width: 70ch; }
 
-    /* ── Breath ── */
+    /* Breath */
     .breath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
     .lungs { position: relative; aspect-ratio: 1; width: min(100%, 440px); margin-inline: auto; display: grid; place-items: center; }
     .lungs .ring { position: absolute; border-radius: 50%; border: 1px solid var(--line); }
@@ -311,7 +293,7 @@
     .cig-row i { width: 26px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #d9dadc 78%, #c77d3a 78%); }
     .fine { margin-top: 18px; font-size: 0.8125rem; color: var(--ink-2); max-width: 52ch; }
 
-    /* ── 48 hours: pinned over the sky ── */
+    /* 48 hours */
     #day { height: 400vh; position: relative; z-index: 1; border-top: 1px solid var(--line); }
     .day-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: clip; }
     .day-pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(8 9 10 / 0.92), rgb(8 9 10 / 0.62) 26%, rgb(8 9 10 / 0.1) 46%, transparent 52%, rgb(8 9 10 / 0.4) 66%, rgb(8 9 10 / 0.92)); }
@@ -340,7 +322,7 @@
     .day-axis { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 0.75rem; color: var(--ink-2); }
     .day-axis .safe { color: var(--safe); }
 
-    /* ── Problems: tabs ── */
+    /* Problems: tabs */
     .tabs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); border: 1px solid var(--line); border-radius: var(--r-l); overflow: clip; background: var(--bg-1); }
     .tablist { display: grid; align-content: start; border-right: 1px solid var(--line); }
     .tab-d { font-size: 0.875rem; color: var(--ink-2); line-height: 1.4; }
@@ -391,7 +373,7 @@
     @keyframes draw { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
     @keyframes plume { 0%, 100% { scale: 0.85 0.8; opacity: 0.6; } 50% { scale: 1.1 1.25; opacity: 1; } }
 
-    /* ── Plan + close ── */
+    /* Plan + close */
     .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
     .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line-2); }
     .steps::after { content: ""; position: absolute; left: 0; width: calc(100% / 6); top: 5px; height: 1px; background: var(--ink); }
@@ -413,6 +395,7 @@
     .close-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; border-top: 1px solid var(--line); padding-top: 28px; }
     .close-row p { font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; max-width: 22ch; }
     .close-row p span { color: var(--ink-2); font-weight: 500; }
+    .close-row p i { font-style: normal; }
 
     footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 48px max(40px, env(safe-area-inset-bottom)); }
     .foot { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr); gap: 32px 48px; }
@@ -424,24 +407,11 @@
     .foot-src { display: grid; gap: 10px; font-size: 0.8125rem; color: var(--ink-2); }
     .foot-src a { color: var(--ink); }
 
-    /* ═══════════════════════════════════════════ COMMAND MENU (keyboard-triggered: no animation) + TOAST */
-    dialog.palette { width: min(560px, 100% - 32px); margin: 14vh auto auto; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg-2); color: var(--ink); box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.7); overscroll-behavior: contain; }
-    dialog.palette::backdrop { background: rgb(0 0 0 / 0.55); }
-    .pal-search { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
-    .pal-search:has(input:focus-visible) { box-shadow: inset 0 -2px 0 var(--ink); }
-    .pal-search svg { width: 16px; height: 16px; color: var(--ink-2); flex: none; }
-    .pal-search input { flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; color: inherit; font: 400 1rem/1 var(--font); outline: none; }
-    .pal-search input::placeholder { color: var(--ink-2); }
-    .pal-list { list-style: none; padding: 6px; max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
-    .pal-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 10px; min-height: 40px; border-radius: var(--r-m); cursor: pointer; font-size: 0.9375rem; }
-    .pal-list li[aria-selected="true"] { background: rgb(255 255 255 / 0.07); }
-    .pal-list li small { color: var(--ink-2); font-size: 0.75rem; }
-    .pal-list .pal-empty { color: var(--ink-2); cursor: default; }
-    .pal-foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-2); }
+    /* Toast */
     .toast { position: fixed; left: 50%; bottom: 20px; z-index: 80; translate: -50% 12px; opacity: 0; visibility: hidden; padding: 10px 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 500; pointer-events: none; max-width: calc(100% - 32px); transition: translate 300ms var(--ease-out), opacity 200ms ease, visibility 0s 300ms; }
     .toast.show { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; }
 
-    /* ═══════════════════════════════════════════ RESPONSIVE */
+    /* Responsive */
     @media (max-width: 1000px) {
       .nav ul { display: none; }
       .g-aqi { grid-column: span 12; grid-row: auto; border-right: 0; }
@@ -471,8 +441,6 @@
       .cell:nth-child(2) { padding-left: 0; border-left: 0; }
       .cell dd { font-size: 0.875rem; }
       .still-btn { margin-left: 0; padding: 0; border-left: 0; border-top: 1px solid var(--line); justify-content: center; }
-      .cmdk .lbl, .cmdk kbd, .nav-cta { display: none; }
-      .cmdk { width: 36px; padding: 0; justify-content: center; }
       .cta-row .btn { flex: 1 1 100%; min-height: 48px; }
       .g-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .g-reads > div:nth-child(3n) { border-right: 1px solid var(--line); }
@@ -657,14 +625,6 @@
 </symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <p class="intro-mark">Air Hackathon 2027</p>
-    <div class="intro-bar"><i id="intro-bar"></i></div>
-    <p class="intro-txt" id="intro-txt">Reading Dhaka’s air…</p>
-  </div>
-</div>
-
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <nav class="nav" id="nav" aria-label="Primary">
@@ -678,14 +638,6 @@
       <li><a class="link" href="#plan">Plan</a></li>
     </ul>
     <div class="nav-end">
-      <button class="cmdk" type="button" id="cmdk" aria-haspopup="dialog" aria-controls="palette" aria-label="Open command menu">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" width="16" height="16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-        <span class="lbl">Search</span><kbd id="kbd-hint" aria-hidden="true">⌘K</kbd>
-      </button>
-      <button class="icon-btn" type="button" id="sound" aria-pressed="false" aria-label="City sound">
-        <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-        <svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-      </button>
       <a class="btn btn-primary btn-sm nav-cta" href="https://cedar-initiative.org" rel="noopener">Follow Cedar</a>
     </div>
   </div>
@@ -695,14 +647,14 @@
   
 
   <div class="hero-body wrap">
-    <h1 id="hero-h1" aria-label="Hack the air Dhaka breathes.">Hack the air Dhaka breathes.</h1>
-    <p class="lede rise" style="--d:640ms"><strong>Air Hackathon 2027</strong> is an open-innovation challenge on air quality, run by Cedar Initiative. Teams build tools that measure, forecast and cut Dhaka’s smog.</p>
+    <h1 id="hero-h1">Hack the air Dhaka breathes.</h1>
+    <p class="lede rise" style="--d:640ms"><strong>Air Hackathon 2027</strong> is an open-innovation challenge on air quality, run by Cedar Initiative. It’s for anyone who wants to build something against Dhaka’s smog.</p>
     <div class="cta-row rise" style="--d:740ms">
       <a class="btn btn-primary" href="https://cedar-initiative.org" rel="noopener">Follow Cedar Initiative
         <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a class="btn btn-ghost" href="#air">See the Air Now</a>
+      <a class="btn btn-ghost" href="#air">See today’s air</a>
     </div>
-    <p class="hint rise" style="--d:840ms">Every dot on this page is a speck of PM2.5, and how many you see follows Dhaka’s live reading. <span class="fine">Move your pointer to vacuum them up. Click to blow them apart.</span><span class="coarse">Tap to blow them apart.</span></p>
+    <p class="hint rise" style="--d:840ms">The dots stand for PM2.5. The worse Dhaka’s air is right now, the more of them you see. <span class="fine">Click to scatter them.</span><span class="coarse">Tap to scatter them.</span></p>
   </div>
 
   <div class="livebar rise" style="--d:900ms">
@@ -727,7 +679,7 @@
   <section class="statement solid" aria-label="Why this hackathon">
     <div class="wrap statement-grid">
       <div>
-      <p id="statement">Dhaka breathes some of the dirtiest air of any major city. Right now its PM2.5 sits at <span class="num-hi" data-pm>…</span> µg/m³, <span class="num-hi" data-mult>…</span> times what the WHO calls safe for a day. Air Hackathon 2027 asks developers, designers and scientists to build what changes that.</p>
+      <p id="statement">Dhaka breathes some of the dirtiest air of any major city. Right now PM2.5 here is <span class="num-hi" data-pm>…</span> µg/m³, <span class="num-hi" data-mult>…</span> times the WHO’s 24-hour guideline. Air Hackathon 2027 is about building things that bring that number down.</p>
       <p class="statement-src">Bangladesh has ranked first in IQAir’s World Air Quality Report in several recent years.</p>
       </div>
       <div class="fx-aqi"><span class="fx-aqi-num" data-aqi aria-hidden="true">…</span><p class="fx-aqi-cap">US AQI in <span data-city>Dhaka</span> right now</p></div>
@@ -738,7 +690,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="air-h"><span data-city>Dhaka</span>’s air, right now</h2>
-        <p>Every number here is live, and the particles on this page follow the same PM2.5 reading.</p>
+        <p>Live readings, updated every 10 minutes.</p>
       </div>
       <div class="grid" id="air-live" aria-live="polite" aria-busy="true">
         <div class="g g-aqi">
@@ -766,9 +718,9 @@
           <div class="reading"><dt>Humidity</dt><dd><span data-hum>…</span> <small>%</small></dd></div>
         </dl>
         <div class="g g-foot">
-          <p class="src">Updated <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>, refreshed every 10 minutes. A regional model, not a sensor on your street. That gap is the first problem below.</p>
+          <p class="src">Updated <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>, refreshed every 10 minutes. It’s a regional model, so it can’t see the difference between one street and the next.</p>
           <p class="air-status" data-status role="status"></p>
-          <button class="btn btn-ghost btn-sm" type="button" id="locate">Use My Location</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="locate">Use my location</button>
         </div>
       </div>
     </div>
@@ -837,14 +789,14 @@
   <section id="build" class="sec solid" aria-labelledby="build-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="build-h">Three problems to build on</h2>
-        <p>Teams pick one, find the data, and ship something people in Dhaka can use.</p>
+        <h2 id="build-h">Where to start</h2>
+        <p>Three problems we think matter most. The final challenges will be announced with the call for teams.</p>
       </div>
       <div class="tabs" id="tabs">
         <div class="tablist" role="tablist" aria-label="Problems">
-          <button class="tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="true" tabindex="0"><span class="tab-t">Measure the street, not the city</span><span class="tab-d">Sensors, calibration and street maps.</span></button>
-          <button class="tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1"><span class="tab-t">See the bad days coming</span><span class="tab-d">Forecasts and early warnings.</span></button>
-          <button class="tab" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1"><span class="tab-t">Turn readings into action</span><span class="tab-d">Tracing sources and pushing for fixes.</span></button>
+          <button class="tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="true" tabindex="0"><span class="tab-t">Measure the street, not the city</span><span class="tab-d">Street-level sensing.</span></button>
+          <button class="tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1"><span class="tab-t">See the bad days coming</span><span class="tab-d">Forecasts and warnings.</span></button>
+          <button class="tab" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1"><span class="tab-t">Turn readings into action</span><span class="tab-d">Finding where it comes from.</span></button>
           <p class="tab-note">Every dataset named here is free and open.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-1" aria-labelledby="t-1">
@@ -879,11 +831,11 @@
             <div class="alert" aria-label="Example alert written from the live reading">
               <p class="alert-top"><span class="dot"></span><span>Air alert · <span data-city>Dhaka</span></span><span class="alert-ex">Example, live data</span></p>
               <p class="alert-t" id="alert-t">Waiting for the live reading</p>
-              <p class="alert-b" id="alert-b">The alert writes itself from the current AQI.</p>
+              <p class="alert-b" id="alert-b"></p>
             </div>
           </div>
           <div class="panel-body">
-            <p>Data alone changes little. Build tools that help residents, reporters and agencies trace sources such as brick kilns, traffic and construction dust, and push for fixes.</p>
+            <p>Brick kilns, traffic, construction dust and burning waste are among the biggest sources of Dhaka’s PM2.5. Tools that show where the pollution comes from give residents and reporters something to point at.</p>
             <ul class="sources" aria-label="Open data to start with"><li>Sentinel-2 imagery</li><li>OpenStreetMap</li><li>OpenAQ</li></ul>
           </div>
         </div>
@@ -899,14 +851,14 @@
       </div>
       <div class="fx-2027" aria-hidden="true"><span>2027</span></div>
       <ol class="steps">
-        <li class="step is-now" aria-current="step"><h3>Shaping the problems with partners</h3><p>Under way now. Researchers, agencies and community groups help pick the questions worth a team’s time.</p></li>
-        <li class="step"><h3>Call for teams</h3><p>Opens once dates and venue are confirmed. Developers, designers and scientists welcome.</p></li>
-        <li class="step"><h3>Build days in Dhaka, 2027</h3><p>Teams build on open data and show working prototypes.</p></li>
+        <li class="step is-now" aria-current="step"><h3>Planning</h3><p>Cedar Initiative is still planning the event. If your organisation could host, mentor, fund or share data, <a class="link-u" href="https://cedar-initiative.org" rel="noopener">get in touch with Cedar Initiative</a>.</p></li>
+        <li class="step"><h3>Call for teams</h3><p>Opens once dates and venue are confirmed.</p></li>
+        <li class="step"><h3>The hackathon, Dhaka 2027</h3><p>Dates and format to be announced.</p></li>
       </ol>
       <div class="close">
         <p class="bn" lang="bn" aria-hidden="true"><span>নির্মল</span> <span>বাতাস</span></p>
         <div class="close-row">
-          <p>Clean air. <span>Built in Dhaka.</span></p>
+          <p><i lang="bn-Latn">Nirmal batash</i> <span>means clean air.</span></p>
           <a class="btn btn-primary" href="https://cedar-initiative.org" rel="noopener">Follow Cedar Initiative
             <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
@@ -937,14 +889,6 @@
   </div>
 </footer>
 
-<dialog class="palette" id="palette" aria-label="Command menu">
-  <div class="pal-search">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-    <input id="pal-input" name="q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search sections and actions…" aria-label="Search commands">
-  </div>
-  <ul class="pal-list" id="pal-list" role="listbox" aria-label="Commands"></ul>
-  <p class="pal-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></p>
-</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -958,13 +902,14 @@ const lang = navigator.language || 'en';
 const nf0 = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat(lang, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const fpm = (v) => (v >= 10 ? nf0 : nf1).format(v);
 
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ═══════════════════════════════════════════════ MOTION (global pause, WCAG 2.2.2) */
+/* Motion: global pause (WCAG 2.2.2) */
 const Motion = (() => {
   const subs = [];
   let still = reduceMQ.matches;
@@ -975,7 +920,7 @@ const Motion = (() => {
   return { get still() { return still; }, set, on: (f) => subs.push(f), toggle: () => set(!still) };
 })();
 
-/* ═══════════════════════════════════════════════ LIVE AIR DATA */
+/* Live air data */
 const Air = (() => {
   const DHAKA = { lat: 23.8103, lon: 90.4125, name: 'Dhaka' };
   const WHO = 15;
@@ -1014,6 +959,11 @@ const Air = (() => {
     else {
       set('[data-status]', 'Live readings are unavailable right now. Retrying in 10 minutes.');
       set('[data-band-name]', 'No reading'); set('[data-sentence]', 'The air-quality service didn’t answer.');
+      if (state.pm == null) {
+        // never leave placeholders in the copy: fall back to a sentence without live numbers
+        document.documentElement.classList.add('no-air');
+        $('#statement').textContent = 'Dhaka breathes some of the dirtiest air of any major city. Air Hackathon 2027 is about building things that bring that down.';
+      }
     }
     if (wx.status === 'fulfilled') {
       const c = wx.value.current || {};
@@ -1038,13 +988,13 @@ const Air = (() => {
       $('[data-marker]').style.setProperty('--pos', aqiPos(c.us_aqi) + '%');
     }
     if (c.pm2_5 != null) {
-      const pm = c.pm2_5, mult = pm / WHO; state.pm = pm;
-      set('[data-pm]', nf1.format(pm)); set('[data-mult]', nf1.format(mult));
+      const pm = c.pm2_5, mult = pm / WHO; state.pm = pm; document.documentElement.classList.remove('no-air');
+      set('[data-pm]', fpm(pm)); set('[data-mult]', nf1.format(mult));
       set('[data-multx]', mult >= 1.05 ? nf1.format(mult) + '× over' : 'Within');
       $$('[data-sentence]').forEach((el) => {
         el.innerHTML = mult >= 1.05
-          ? `PM2.5 is <b>${nf1.format(pm)} µg/m³</b>, ${nf1.format(mult)} times the WHO 24-hour guideline of 15. Breathe that all day and it adds up.`
-          : `PM2.5 is <b>${nf1.format(pm)} µg/m³</b>, within the WHO 24-hour guideline of 15. A good hour for Dhaka.`;
+          ? `PM2.5 is <b>${fpm(pm)} µg/m³</b>, ${nf1.format(mult)} times the WHO 24-hour guideline of 15 µg/m³.`
+          : `PM2.5 is <b>${fpm(pm)} µg/m³</b>, within the WHO 24-hour guideline of 15 µg/m³.`;
       });
     }
     if (c.pm10 != null) set('[data-pm10]', nf0.format(c.pm10));
@@ -1079,59 +1029,20 @@ const Air = (() => {
         if (name) { place.name = name; set('[data-city]', name); }
       } catch (_) {}
     }, () => {
-      btn.disabled = false; btn.textContent = 'Use My Location';
+      btn.disabled = false; btn.textContent = 'Use my location';
       set('[data-status]', 'Location was blocked, so you’re seeing Dhaka. Allow location in your browser to compare.');
     }, { timeout: 10000, maximumAge: 600000 });
   }
   $('#locate').addEventListener('click', (e) => {
-    if (e.currentTarget.dataset.mode === 'dhaka') { place = { ...DHAKA }; set('[data-city]', 'Dhaka'); e.currentTarget.textContent = 'Use My Location'; delete e.currentTarget.dataset.mode; load(); }
+    if (e.currentTarget.dataset.mode === 'dhaka') { place = { ...DHAKA }; set('[data-city]', 'Dhaka'); e.currentTarget.textContent = 'Use my location'; delete e.currentTarget.dataset.mode; load(); }
     else locate();
   });
   return {
     load, locate, state, pmBand, WHO, on: (f) => subs.push(f),
-    copyText() {
-      if (state.pm == null) return null;
-      return `${place.name} air right now: US AQI ${nf0.format(state.aqi)} (${state.band ? state.band.name : ''}), PM2.5 ${nf1.format(state.pm)} µg/m³, ${nf1.format(state.pm / WHO)}× the WHO 24-hour guideline. airhackathon.com`;
-    },
   };
 })();
 
-/* ═══════════════════════════════════════════════ SOUND (opt-in; wind follows live wind speed) */
-const Sound = (() => {
-  let ctx, gain, filt, on = false;
-  const btn = $('#sound');
-  function build() {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
-    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-    filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 500; filt.Q.value = .7;
-    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .13; lg.gain.value = 260; lfo.connect(lg).connect(filt.frequency);
-    gain = ctx.createGain(); gain.gain.value = 0;
-    src.connect(filt).connect(gain).connect(ctx.destination); src.start(); lfo.start();
-  }
-  function set(v) {
-    on = v; btn.setAttribute('aria-pressed', String(v));
-    if (v && !ctx) { try { build(); } catch (e) { on = false; btn.setAttribute('aria-pressed', 'false'); return; } }
-    if (!ctx) return;
-    if (v) ctx.resume();
-    const w = Air.state.wind && Air.state.wind.kmh != null ? Air.state.wind.kmh : 8;
-    filt.frequency.setTargetAtTime(380 + w * 45, ctx.currentTime, .5);
-    gain.gain.setTargetAtTime(v ? .3 : 0, ctx.currentTime, .4);
-  }
-  btn.addEventListener('click', () => { set(!on); toast(on ? 'City sound on. The wind follows the live wind speed.' : 'Sound off.'); });
-  return {
-    pulse() {
-      if (!on || !ctx) return;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(480, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + .6);
-      g.gain.setValueAtTime(.16, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .7);
-      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .75);
-    },
-  };
-})();
-
-/* ═══════════════════════════════════════════════ FX: the whole page is made of PM2.5
+/* FX: particle renderer
    One WebGL2 point cloud. Every visual is a "formation" (target positions in a float texture);
    scroll morphs the same particles from one formation to the next. No per-particle CPU work. */
 const T0 = performance.now();
@@ -1301,7 +1212,13 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   }
   function buildAqi() {
     const el = $('.fx-aqi'), [cw, ch] = dims(el);
-    const txt = Air.state.aqi != null ? nf0.format(Air.state.aqi) : '—';
+    if (Air.state.aqi == null) {
+      // no reading: thin smog spread well beyond the slot rather than a solid block
+      const out = new Float32Array(N * 4);
+      for (let i = 0; i < N; i++) { const o = i * 4; out[o] = rnd() * 7 - 3.5; out[o + 1] = rnd() * 7 - 3.5; out[o + 2] = rnd() * .5; out[o + 3] = CODE.smog; }
+      upload(F.AQI, out); return;
+    }
+    const txt = nf0.format(Air.state.aqi);
     upload(F.AQI, raster(cw, ch, (c, w, h) => fitText(c, txt, w, h * .86, COL.band, mona(650), .9)));
   }
   function buildChart() {
@@ -1412,12 +1329,12 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   }
 
   // ── interaction ─────────────────────────────────────────────
-  let mouse = [9, 9], mouseOn = 0, lastPtr = -1e9, blast = [0, 0, -1], reveal = document.documentElement.classList.contains('has-intro') ? 0 : 1, revealT = reveal;
+  let mouse = [9, 9], mouseOn = 0, lastPtr = -1e9, blast = [0, 0, -1], reveal = 0, revealT = reduceMQ.matches ? 1 : 0;
   const toView = (x, y) => [(x / innerWidth * 2 - 1) * asp, 1 - y / H * 2];
   addEventListener('pointermove', (e) => { mouse = toView(e.clientX, e.clientY); lastPtr = performance.now(); kick(); }, { passive: true });
   addEventListener('click', (e) => {
     if (e.target.closest('a,button,input,dialog,[role="tab"],.grid,.tabs,.nav,.livebar,footer,.alert,.counters')) return;
-    const [x, y] = toView(e.clientX, e.clientY); blast = [x, y, 0]; Sound.pulse(); kick();
+    const [x, y] = toView(e.clientX, e.clientY); blast = [x, y, 0]; kick();
   });
   let tabFrom = 0, tabTo = 0, tabT = 1;
   $$('[role="tab"]').forEach((t) => t.addEventListener('click', () => { const ni = tabIndex(); if (ni !== tabTo) { tabFrom = tabTo; tabTo = ni; tabT = 0; kick(); } }));
@@ -1499,30 +1416,19 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   kick();
   api.ok = true;
   api.reveal = () => { reveal = 1; kick(); };
-  api.blast = (x = innerWidth * .66, y = innerHeight * .45) => { const [vx, vy] = toView(x, y); blast = [vx, vy, 0]; Sound.pulse(); kick(); };
+  api.blast = (x = innerWidth * .66, y = innerHeight * .45) => { const [vx, vy] = toView(x, y); blast = [vx, vy, 0]; kick(); };
   api.setScrub = (v) => { scrub = v; kick(); };
   return api;
 })();
 
-/* ═══════════════════════════════════════════════ HERO: headline split, airship, nav state */
+/* Nav state */
 (() => {
-  const h1 = $('#hero-h1'); let i = 0;
-  const frag = document.createDocumentFragment();
-  h1.textContent.split(/(\s+)/).forEach((word) => {
-    if (!word) return;
-    if (/^\s+$/.test(word)) { frag.append(word); return; }
-    const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-    [...word].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; w.append(s); });
-    frag.append(w);
-  });
-  h1.replaceChildren(frag);
-
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 
-/* ═══════════════════════════════════════════════ STATEMENT: words light up with scroll */
+/* Statement: words light up with scroll */
 (() => {
   const p = $('#statement');
   [...p.childNodes].forEach((n) => {
@@ -1545,7 +1451,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   update();
 })();
 
-/* ═══════════════════════════════════════════════ BREATH: live inhalation counter */
+/* Breath counter */
 (() => {
   const start = T0;
   const L = $('#c-litres'), M = $('#c-micro'), lungs = $('#lungs'), label = $('#orb-label'), orb = $('.orb');
@@ -1577,7 +1483,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   });
 })();
 
-/* ═══════════════════════════════════════════════ 48 HOURS: scroll scrubs time, the sky follows */
+/* 48 hours: scroll moves through time */
 (() => {
   const sec = $('#day'); const W = 1000, H = 200;
   let data = null, pts = [], vals = [], hiI = 0, loI = 0, active = false, raf = 0;
@@ -1623,7 +1529,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     const ts = data.time[k];
     el.clock.textContent = ts.slice(11, 16);
     el.when.textContent = dayLabel(ts.slice(0, 10)) + (k > data.now ? ', forecast' : '');
-    el.val.textContent = `${nf1.format(v)} µg/m³ · ${nf1.format(v / Air.WHO)}× WHO`;
+    el.val.textContent = `${fpm(v)} µg/m³ · ${nf1.format(v / Air.WHO)}× WHO`;
     el.dot.style.background = Air.pmBand(v).c;
     el.note.textContent = Math.abs(k - data.now) <= 1 ? 'This is now. Everything after is forecast.' : Math.abs(k - hiI) <= 1 ? 'The dirtiest hour in this window.' : Math.abs(k - loI) <= 1 ? 'The cleanest hour in this window.' : v <= Air.WHO ? 'Within the WHO guideline.' : '';
     if (inside) FX.setScrub(x / W * 2 - 1);
@@ -1632,7 +1538,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   addEventListener('resize', update);
 })();
 
-/* ═══════════════════════════════════════════════ PROBLEMS: ARIA tabs (arrow keys, Home/End) */
+/* Problems: tabs (arrow keys, Home/End) */
 (() => {
   const tabs = [...$$('[role="tab"]')];
   function select(tab, focus) {
@@ -1652,7 +1558,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   new IntersectionObserver(([e]) => $('#tabs').classList.toggle('in-view', e.isIntersecting), { threshold: .2 }).observe($('#tabs'));
 })();
 
-/* ═══════════════════════════════════════════════ PROBLEM VISUALS: drawn from the live data */
+/* Problem visuals, drawn from the live data */
 (() => {
   const band = (aqi) => aqi <= 50 ? 'var(--aqi-1)' : aqi <= 100 ? 'var(--aqi-2)' : aqi <= 150 ? 'var(--aqi-3)' : aqi <= 200 ? 'var(--aqi-4)' : aqi <= 300 ? 'var(--aqi-5)' : 'var(--aqi-6)';
   const ADVICE = [
@@ -1704,84 +1610,8 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   });
 })();
 
-/* ═══════════════════════════════════════════════ COMMAND MENU (⌘K / Ctrl K): no open/close animation */
-(() => {
-  const dlg = $('#palette'), input = $('#pal-input'), list = $('#pal-list');
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  $('#kbd-hint').textContent = isMac ? '⌘K' : 'Ctrl K';
-  const go = (id) => () => $(id).scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-  const cmds = [
-    { t: 'Go to live air', k: 'aqi now readings section', hint: 'Section', run: go('#air') },
-    { t: 'Go to your breath', k: 'breath lungs counter cigarettes section', hint: 'Section', run: go('#breath') },
-    { t: 'Go to 48 hours', k: 'forecast history chart time section', hint: 'Section', run: go('#day') },
-    { t: 'Go to the problems', k: 'tracks build sense predict act section', hint: 'Section', run: go('#build') },
-    { t: 'Go to the 2027 plan', k: 'plan timeline dates section', hint: 'Section', run: go('#plan') },
-    { t: 'Blow the particles apart', k: 'clean clear blast smog effect purify', hint: 'Action', run: () => { scrollTo({ top: 0, behavior: reduceMQ.matches ? 'auto' : 'smooth' }); setTimeout(() => FX.blast(), 450); } },
-    { t: () => Motion.still ? 'Play motion' : 'Pause motion', k: 'pause play motion animation stop', hint: 'Action', run: () => Motion.toggle() },
-    { t: 'Toggle city sound', k: 'sound audio wind mute', hint: 'Action', run: () => $('#sound').click() },
-    { t: 'Use my location', k: 'location gps where my city', hint: 'Action', run: () => { go('#air')(); Air.locate(); } },
-    { t: 'Copy the live reading', k: 'copy share clipboard aqi', hint: 'Action', run: async () => { const s = Air.copyText(); if (!s) { toast('No live reading yet.'); return; } try { await navigator.clipboard.writeText(s); toast('Copied the live reading.'); } catch (e) { toast('The browser blocked copying.'); } } },
-    { t: 'Follow Cedar Initiative', k: 'cedar updates follow organiser link', hint: 'Link', run: () => { location.href = 'https://cedar-initiative.org'; } },
-  ];
-  let shown = [], sel = 0, opener = null;
-  const title = (c) => typeof c.t === 'function' ? c.t() : c.t;
-  function render() {
-    const q = input.value.trim().toLowerCase();
-    shown = cmds.filter((c) => !q || (title(c) + ' ' + c.k).toLowerCase().includes(q));
-    sel = clamp(sel, 0, Math.max(0, shown.length - 1));
-    list.replaceChildren(...shown.map((c, i) => {
-      const li = document.createElement('li'); li.id = 'pc-' + i; li.setAttribute('role', 'option');
-      const a = document.createElement('span'); a.textContent = title(c);
-      const b = document.createElement('small'); b.textContent = c.hint;
-      li.append(a, b);
-      li.addEventListener('click', () => run(i)); li.addEventListener('pointermove', () => { if (sel !== i) { sel = i; mark(); } });
-      return li;
-    }));
-    if (!shown.length) { const li = document.createElement('li'); li.className = 'pal-empty'; li.textContent = 'Nothing matches. Try “air” or “sound”.'; list.append(li); }
-    mark();
-  }
-  function mark() {
-    [...list.children].forEach((li, i) => { if (li.getAttribute('role')) li.setAttribute('aria-selected', String(i === sel)); });
-    if (shown.length) { input.setAttribute('aria-activedescendant', 'pc-' + sel); list.children[sel]?.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
-  }
-  function openP() { opener = document.activeElement; input.value = ''; sel = 0; render(); dlg.showModal(); input.focus(); }
-  function run(i) { const c = shown[i]; if (!c) return; dlg.close(); c.run(); }
-  input.addEventListener('input', () => { sel = 0; render(); });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (shown.length) { sel = (sel + 1) % shown.length; mark(); } }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); if (shown.length) { sel = (sel - 1 + shown.length) % shown.length; mark(); } }
-    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
-  });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { if (opener && document.contains(opener)) opener.focus(); });
-  $('#cmdk').addEventListener('click', openP);
-  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : openP(); } });
-})();
-
-/* ═══════════════════════════════════════════════ INTRO (once per session, skippable) */
-(() => {
-  const root = document.documentElement, intro = $('#intro');
-  const ready = () => { root.classList.add('ready'); FX.reveal(); };
-  if (!root.classList.contains('has-intro')) { intro.remove(); ready(); return; }
-  try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
-  const bar = $('#intro-bar'), t0 = performance.now();
-  let done = false, dataIn = false;
-  Air.on(() => { dataIn = true; });
-  function finish() {
-    if (done) return; done = true;
-    intro.classList.add('go'); ready();
-    setTimeout(() => { root.classList.remove('has-intro'); intro.remove(); }, 650);
-  }
-  (function loop(now) {
-    if (done) return;
-    const el = now - t0, p = Math.min(1, dataIn ? Math.max(.6, el / 1100) : el / 2400);
-    bar.style.setProperty('--p', p.toFixed(3));
-    if ((dataIn && el > 900) || el > 2400) { $('#intro-txt').textContent = Air.state.aqi != null ? `Dhaka, US AQI ${nf0.format(Air.state.aqi)}` : 'Dhaka'; setTimeout(finish, 350); return; }
-    requestAnimationFrame(loop);
-  })(t0);
-  intro.addEventListener('click', finish);
-  addEventListener('keydown', finish, { once: true });
-})();
+document.documentElement.classList.add('ready');
+FX.reveal();
 
 Air.load();
 </script>
