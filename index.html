@@ -163,6 +163,7 @@
     html.fx .fx-aqi-num, html.fx .fx-2027 span { visibility: hidden; }
     html.fx .orb { display: none; }
     html.fx .tabs { background: transparent; }
+    html.fx .bn { color: transparent; }
     html.fx .cellbox { opacity: 0; }
     html.fx #fc-svg > :not(title) { opacity: 0; }
     html.fx .day-chart .area, html.fx .day-chart .lit, html.fx .day-chart .base, html.fx .day-chart .who { opacity: 0; }
@@ -180,7 +181,7 @@
       &.scrolled { background: rgb(8 9 10 / 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
     }
     .nav .wrap { height: 100%; display: flex; align-items: center; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; font: 600 0.9375rem/1 var(--font); letter-spacing: -0.01em; margin-right: auto; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; font: 600 0.9375rem/1 var(--font); letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
     .brand .yr { color: var(--ink-3); font-weight: 500; }
     .nav ul { display: flex; gap: 4px; list-style: none; padding: 0; }
     .nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.875rem; }
@@ -393,9 +394,6 @@
       }
     }
     .close-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; border-top: 1px solid var(--line); padding-top: 28px; }
-    .close-row p { font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; max-width: 22ch; }
-    .close-row p span { color: var(--ink-2); font-weight: 500; }
-    .close-row p i { font-style: normal; }
 
     footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 48px max(40px, env(safe-area-inset-bottom)); }
     .foot { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr); gap: 32px 48px; }
@@ -858,7 +856,6 @@
       <div class="close">
         <p class="bn" lang="bn" aria-hidden="true"><span>নির্মল</span> <span>বাতাস</span></p>
         <div class="close-row">
-          <p><i lang="bn-Latn">Nirmal batash</i> <span>means clean air.</span></p>
           <a class="btn btn-primary" href="https://cedar-initiative.org" rel="noopener">Follow Cedar Initiative
             <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
@@ -1277,13 +1274,29 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     }));
   }
   function build2027() { const el = $('.fx-2027'), [cw, ch] = dims(el); upload(F.Y2027, raster(cw, ch, (c, w, h) => fitText(c, '2027', w, h, COL.ink, mona(700), .96))); }
-  // The closing Bangla line stays real DOM text (canvas shaping of Bengali conjuncts is unreliable,
-  // notably on iOS); the particles settle into a loose mint dust behind it.
+  // The closing Bangla line is drawn from outlines pre-shaped with HarfBuzz (Anek Bangla 600),
+  // so the particles form the same letters on every device; canvas text shaping of Bengali
+  // conjuncts is unreliable on iOS.
+  const BN = {"asc":2500,"desc":-1232,"words":[{"d":"M796 -1776Q917 -1776 1024 -1761Q1132 -1746 1228 -1720Q1323 -1694 1405 -1660L1424 -1472H1419Q1320 -1507 1224 -1530Q1128 -1554 1030 -1566Q932 -1578 826 -1578Q675 -1578 580 -1546Q485 -1515 440 -1449Q396 -1383 396 -1278V-1211H155V-1293Q155 -1459 226 -1566Q296 -1672 438 -1724Q581 -1776 796 -1776ZM155 0V-1137H398V0ZM-31 -1078 -44 -1271H384V-1078ZM298 -1178H398V-782H298ZM298 -1078V-1271H583L596 -1078ZM1417 0V-463L1424 -578L1417 -781V-1176H1660V0ZM508 -1078 495 -1271H1632L1644 -1078ZM668 -292Q660 -336 656 -384Q653 -431 653 -476Q653 -669 752 -771Q850 -873 1037 -873Q1139 -873 1214 -841Q1289 -809 1338 -754Q1387 -700 1412 -630H1437L1420 -336Q1381 -437 1330 -506Q1278 -576 1216 -612Q1155 -648 1087 -648Q995 -648 948 -598Q901 -548 901 -447Q901 -407 904 -368Q908 -330 914 -292ZM1560 -1178H1660V-782H1560ZM1560 -1078V-1271H1845L1859 -1078ZM2331 -88Q2129 -88 2028 -170Q1927 -252 1927 -412V-428Q1927 -530 1972 -606Q2017 -681 2110 -722Q2204 -764 2351 -764Q2492 -764 2584 -714Q2676 -664 2707 -576H2750L2712 -345Q2679 -450 2594 -502Q2509 -555 2391 -555Q2279 -555 2226 -522Q2173 -488 2173 -418V-410Q2173 -351 2217 -321Q2261 -291 2346 -291Q2378 -291 2405 -294Q2432 -296 2465 -300L2449 -98Q2416 -93 2388 -90Q2360 -88 2331 -88ZM2123 -692V-737Q2059 -747 2018 -778Q1976 -810 1956 -860Q1937 -909 1937 -971V-1146H2214V-958Q2214 -876 2240 -820Q2266 -764 2314 -734ZM2711 0V-472L2719 -520L2711 -734V-1139H2955V0ZM1728 -1078 1714 -1271H2954V-1078ZM2854 -1178H2955V-782H2854ZM2854 -1078V-1271H3139L3153 -1078ZM2685 -1436 3111 -1886H3358L2990 -1436ZM3589 -160Q3393 -160 3293 -252Q3193 -344 3193 -529V-566Q3193 -750 3289 -845Q3385 -940 3559 -940Q3673 -940 3752 -896Q3830 -851 3857 -773H3866Q3886 -855 3944 -896Q4002 -938 4088 -938Q4157 -938 4202 -910Q4248 -881 4266 -832L4316 -814L4236 -645Q4227 -685 4194 -706Q4160 -727 4112 -727Q4065 -727 4036 -710Q4007 -692 3994 -658Q3981 -625 3979 -578L3976 -470H3768L3764 -575Q3761 -647 3716 -687Q3672 -727 3600 -727Q3519 -727 3478 -685Q3437 -643 3437 -561V-523Q3437 -444 3480 -403Q3524 -362 3612 -362Q3635 -362 3656 -364Q3678 -366 3700 -368L3681 -166Q3657 -162 3636 -161Q3614 -160 3589 -160ZM3085 -1078 3071 -1271H4472V-1079ZM4233 0V-706L4242 -773L4236 -957V-1141H4476V0ZM4376 -1178H4476V-782H4376ZM4376 -1078V-1271H4661L4674 -1078Z","w":4627},{"d":"M-22 -1078 -35 -1271H1079V-1078ZM870 2 112 -328V-747Q300 -827 515 -897Q730 -967 953 -1015L991 -799Q866 -775 740 -741Q613 -707 492 -664Q371 -622 263 -570L355 -693V-347L262 -485L863 -221L848 -157L836 -368V-872L840 -932V-1126H1079V2ZM979 -1178H1079V-782H979ZM979 -1078V-1271H1264L1278 -1078ZM1385 0V-1137H1628V0ZM1199 -1078 1186 -1271H1614V-1078ZM1528 -1178H1628V-782H1528ZM1528 -1078V-1271H1813L1826 -1078ZM2557 -6Q2241 -6 2073 -152Q1905 -299 1888 -586L1869 -900H2107L2128 -600Q2136 -471 2185 -386Q2234 -302 2326 -260Q2418 -218 2554 -218Q2722 -218 2812 -296Q2903 -374 2903 -531V-636Q2903 -729 2862 -777Q2822 -825 2743 -825Q2666 -825 2626 -780Q2587 -735 2587 -647Q2587 -615 2587 -582Q2587 -548 2587 -514H2344Q2344 -548 2344 -582Q2344 -615 2344 -649Q2344 -835 2445 -930Q2546 -1024 2734 -1024Q2936 -1024 3042 -922Q3149 -819 3149 -631V-521Q3149 -269 2996 -138Q2844 -6 2557 -6ZM1730 -1078 1716 -1271H3295L3309 -1078ZM3394 0V-1137H3637V0ZM3208 -1078 3195 -1271H3623V-1078ZM3537 -1178H3637V-782H3537ZM3537 -1078V-1271H3822L3835 -1078ZM4693 0V-574L4701 -672L4693 -893V-1132H4936V0ZM3700 -1078 3687 -1271H4923V-1078ZM4738 -530Q4723 -535 4704 -537Q4685 -539 4667 -539Q4591 -539 4522 -500Q4452 -462 4372 -398Q4314 -353 4248 -311Q4182 -269 4102 -242Q4023 -215 3919 -213L3857 -212V-436H3894Q3972 -437 4032 -465Q4092 -493 4126 -546Q4161 -598 4161 -673V-683Q4161 -766 4130 -826Q4100 -887 4044 -927Q3987 -967 3909 -987V-1101L4041 -1133Q4144 -1122 4222 -1068Q4299 -1014 4342 -928Q4384 -843 4384 -736V-727Q4384 -612 4327 -528Q4270 -444 4152 -388L4173 -489Q4202 -511 4236 -537Q4269 -563 4302 -588Q4383 -653 4469 -705Q4555 -757 4653 -757Q4679 -757 4702 -754Q4726 -750 4749 -742ZM4836 -1178H4936V-782H4836ZM4836 -1078V-1271H5121L5135 -1078Z","w":5087}]};
   function buildBangla() {
     const el = $('.bn'); if (!el) return;
-    const [cw, ch] = dims(el);
-    upload(F.BANGLA, raster(cw, ch, (c, w, h) => { c.fillStyle = COL.mint; c.beginPath(); c.ellipse(w / 2, h / 2, w * .52, h * .62, 0, 0, Math.PI * 2); c.fill(); }));
+    const [cw, ch, r] = dims(el);
+    upload(F.BANGLA, raster(cw, ch, (c, w, h) => {
+      if (!r) return;
+      const sx = w / r.width, sy = h / r.height, TOP = 1886; // ink height above the baseline (the reph)
+      const spans = [...el.querySelectorAll('span')].slice(0, BN.words.length), boxes = spans.map((sp) => sp.getBoundingClientRect());
+      // one scale for both words, as large as their boxes allow
+      const k = Math.min(...boxes.map((b, i) => Math.min(b.width * sx / BN.words[i].w, b.height * sy / TOP))) * .98;
+      c.fillStyle = COL.mint;
+      boxes.forEach((b, i) => {
+        const g = BN.words[i], bw = b.width * sx, bh = b.height * sy;
+        c.setTransform(k, 0, 0, k, (b.left - r.left) * sx + (bw - g.w * k) / 2, (b.top - r.top) * sy + (bh - TOP * k) / 2 + TOP * k);
+        c.fill(new Path2D(g.d));
+      });
+      c.setTransform(1, 0, 0, 1, 0, 0);
+    }));
   }
+
   function buildAll() { buildCloud(); buildDust(); buildRing(); buildAqi(); buildChart(); buildSense(); buildPredict(); buildAct(); build2027(); buildBangla(); }
 
   // ── scenes, in page order: which formation owns which part of the scroll ─
@@ -1303,7 +1316,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     { pos: '#day', f: () => F.CHART, anchor: () => $('#day-svg'), par: () => [1, .003, 1, scrub], long: true },
     { pos: '#tabs', f: () => F.SENSE + tabIndex(), anchor: () => tabAnchors()[tabIndex()], par: () => [1, .004, 1, 2], tabs: true },
     { pos: '.steps', f: () => F.Y2027, anchor: () => $('.fx-2027'), par: () => [1, .004, 1, 2] },
-    { pos: '.bn', f: () => F.BANGLA, anchor: () => $('.bn'), par: () => { const r = $('.bn').getBoundingClientRect(); return [Math.min(.3, r.width * r.height / (innerWidth < 720 ? 1.5e6 : 6e5)), .02, 1.15, 2]; } },
+    { pos: '.bn', f: () => F.BANGLA, anchor: () => $('.bn'), par: () => [1, .003, 1, 2] },
   ];
   let H = 1, asp = 1;
   const rectOf = (el) => {
@@ -1377,11 +1390,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
       const [x0, y1] = toView(Math.min(r1.left, r2.left) - pad, r1.top - pad), [x1, y0] = toView(Math.max(r1.right, r2.right) + pad, r2.bottom + pad);
       gl.uniform4f(U.uClear, x0, y0, x1, y1);
     }
-    const bnI = scenes.length - 1, bnW = (a === bnI ? 1 - m : 0) + (b === bnI ? m : 0), bnEl = $('.bn');
-    if (bnW > heroW && bnEl) {
-      const r = bnEl.getBoundingClientRect(), [x0, y1] = toView(r.left, r.top + r.height * .12), [x1, y0] = toView(r.right, r.bottom - r.height * .08);
-      gl.uniform4f(U.uClear, x0, y0, x1, y1); gl.uniform1f(U.uClearA, .92 * bnW);
-    } else gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
+    gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
     flip += ((Math.cos(shipT * .045) >= 0 ? 1 : -1) - flip) * Math.min(1, dt * 2);
     const band = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
     gl.clearColor(.031, .035, .039, 1); gl.clear(gl.COLOR_BUFFER_BIT);
