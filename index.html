@@ -72,7 +72,7 @@
       --band: var(--ink-3);
 
       --font: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      --bangla: "Anek Bangla", "Noto Sans Bengali", sans-serif;
+      --bangla: "Anek Bangla", "Kohinoor Bangla", "Bangla Sangam MN", "Noto Sans Bengali", sans-serif;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
       --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
@@ -174,7 +174,6 @@
     html.fx .fx-aqi-num, html.fx .fx-2027 span { visibility: hidden; }
     html.fx .orb { display: none; }
     html.fx .tabs { background: transparent; }
-    html.fx .bn { color: transparent; }
     html.fx .cellbox { opacity: 0; }
     html.fx #fc-svg > :not(title) { opacity: 0; }
     html.fx .day-chart .area, html.fx .day-chart .lit, html.fx .day-chart .base, html.fx .day-chart .who { opacity: 0; }
@@ -407,7 +406,7 @@
     .bn span { display: inline-block; }
     @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
       @media (prefers-reduced-motion: no-preference) {
-        .bn { animation: wipe linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+        .bn { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
         @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
       }
     }
@@ -1361,19 +1360,12 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     }));
   }
   function build2027() { const el = $('.fx-2027'), [cw, ch] = dims(el); upload(F.Y2027, raster(cw, ch, (c, w, h) => fitText(c, '2027', w, h, COL.ink, mona(700), .96))); }
+  // The closing Bangla line stays real DOM text (canvas shaping of Bengali conjuncts is unreliable,
+  // notably on iOS); the particles settle into a loose mint dust behind it.
   function buildBangla() {
     const el = $('.bn'); if (!el) return;
-    const [cw, ch, r] = dims(el);
-    upload(F.BANGLA, raster(cw, ch, (c, w, h) => {
-      if (!r) return;
-      const sx = w / r.width, sy = h / r.height;
-      el.querySelectorAll('span').forEach((sp) => {
-        const b = sp.getBoundingClientRect(), bw = b.width * sx, bh = b.height * sy;
-        const cv = document.createElement('canvas'); cv.width = Math.max(8, bw); cv.height = Math.max(8, bh);
-        fitText(cv.getContext('2d'), sp.textContent, bw, bh, COL.mint, (s) => `600 ${s}px "Anek Bangla", "Noto Sans Bengali", sans-serif`, .98);
-        c.drawImage(cv, (b.left - r.left) * sx, (b.top - r.top) * sy);
-      });
-    }));
+    const [cw, ch] = dims(el);
+    upload(F.BANGLA, raster(cw, ch, (c, w, h) => { c.fillStyle = COL.mint; c.beginPath(); c.ellipse(w / 2, h / 2, w * .52, h * .62, 0, 0, Math.PI * 2); c.fill(); }));
   }
   function buildAll() { buildCloud(); buildDust(); buildRing(); buildAqi(); buildChart(); buildSense(); buildPredict(); buildAct(); build2027(); buildBangla(); }
 
@@ -1394,7 +1386,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     { pos: '#day', f: () => F.CHART, anchor: () => $('#day-svg'), par: () => [1, .003, 1, scrub], long: true },
     { pos: '#tabs', f: () => F.SENSE + tabIndex(), anchor: () => tabAnchors()[tabIndex()], par: () => [1, .004, 1, 2], tabs: true },
     { pos: '.steps', f: () => F.Y2027, anchor: () => $('.fx-2027'), par: () => [1, .004, 1, 2] },
-    { pos: '.bn', f: () => F.BANGLA, anchor: () => $('.bn'), par: () => [1, .003, 1, 2] },
+    { pos: '.bn', f: () => F.BANGLA, anchor: () => $('.bn'), par: () => { const r = $('.bn').getBoundingClientRect(); return [Math.min(.3, r.width * r.height / (innerWidth < 720 ? 1.5e6 : 6e5)), .02, 1.15, 2]; } },
   ];
   let H = 1, asp = 1;
   const rectOf = (el) => {
@@ -1468,7 +1460,11 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
       const [x0, y1] = toView(Math.min(r1.left, r2.left) - pad, r1.top - pad), [x1, y0] = toView(Math.max(r1.right, r2.right) + pad, r2.bottom + pad);
       gl.uniform4f(U.uClear, x0, y0, x1, y1);
     }
-    gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
+    const bnI = scenes.length - 1, bnW = (a === bnI ? 1 - m : 0) + (b === bnI ? m : 0), bnEl = $('.bn');
+    if (bnW > heroW && bnEl) {
+      const r = bnEl.getBoundingClientRect(), [x0, y1] = toView(r.left, r.top + r.height * .12), [x1, y0] = toView(r.right, r.bottom - r.height * .08);
+      gl.uniform4f(U.uClear, x0, y0, x1, y1); gl.uniform1f(U.uClearA, .92 * bnW);
+    } else gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
     flip += ((Math.cos(shipT * .045) >= 0 ? 1 : -1) - flip) * Math.min(1, dt * 2);
     const band = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
     gl.clearColor(.031, .035, .039, 1); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -1498,7 +1494,6 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     buildAqi(); buildChart(); buildPredict(); buildSense(); kick();
   });
   document.fonts.ready.then(() => { buildAqi(); build2027(); buildBangla(); buildSense(); });
-  document.fonts.load('600 64px "Anek Bangla"', 'নির্মল বাতাস').then(buildBangla).catch(() => {});
   resize(); buildAll();
   document.documentElement.classList.add('fx');
   kick();

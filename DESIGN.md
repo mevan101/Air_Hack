@@ -126,6 +126,7 @@ Depth comes from the particle field and from surface steps (`bg` → `bg-raised`
 - **Scroll morphs, not cuts.** Scroll position mixes two formations in the vertex shader with a plateau ease, so each section holds its shape while it is on screen and particles travel only between sections. No per-particle CPU work.
 - **Colour still encodes data.** Amber specks are PM2.5; the AQI numeral takes the live EPA band colour; in the 48-hour chart past hours are amber, forecast hours ink, and the WHO limit is a dotted mint line.
 - **Interaction.** The pointer vacuums particles away and a click sends a blast. When the hero is idle, a slow autopilot clears a patch of air on its own.
+- **Bangla line.** The closing "নির্মল বাতাস" is always real DOM text, because canvas shaping of Bengali conjuncts is unreliable on iOS; the particles form a loose mint dust around it and clear away behind the letters.
 - **Fallbacks.** Without WebGL2 the page adds no `fx` class and static DOM versions of each figure show instead.
 
 ## Shapes
