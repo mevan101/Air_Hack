@@ -460,6 +460,11 @@
       .foot-src { grid-column: 1 / -1; }
     }
     @media (max-width: 720px) {
+      /* grow with the copy instead of overflowing; the bottom padding is the airship's lane */
+      .hero { height: auto; min-height: 100svh; min-height: 100dvh; }
+      .hero-body { align-self: start; padding-block: clamp(16px, 4vh, 40px) 112px; }
+      .tab { padding: 14px 10px; }
+      .tab-t { font-size: 0.875rem; line-height: 1.2; }
       .livebar .wrap { flex-direction: column; overflow: visible; }
       .livebar dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .cell:nth-child(1), .cell:nth-child(5) { display: none; }
@@ -1148,6 +1153,8 @@ uniform float uMix, uTime, uAsp, uPx, uReveal, uFlip;
 uniform vec4 uRectA, uRectB, uParA, uParB;
 uniform vec3 uMouse, uBlast, uBand;
 uniform vec2 uShip;
+uniform vec4 uClear;
+uniform float uClearA, uShipS;
 out vec4 vCol;
 float hash(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
 vec3 pal(float w){
@@ -1162,7 +1169,7 @@ vec2 place(vec4 f, vec4 rect, vec4 par, float id, out float a){
   float ph = hash(id * 1.7) * 6.283;
   vec2 dr = vec2(sin(uTime * (.3 + hash(id) * .5) + ph), cos(uTime * (.25 + hash(id * 3.1) * .5) + ph)) * par.y;
   a = step(hash(id * 5.3), par.x);
-  if (f.w >= 1.) { a = 1.; return vec2(f.x * uFlip, f.y) + uShip + dr * .1; }
+  if (f.w >= 1.) { a = 1.; return vec2(f.x * uFlip, f.y) * uShipS + uShip + dr * .1; }
   vec2 q = rect.xy + f.xy * par.z * rect.zw + dr;
   if (par.y > .015) {
     float span = rect.z * 2.3;
@@ -1191,6 +1198,9 @@ void main(){
   float z = mix(fa.z, fb.z, m);
   gl_PointSize = uPx * (.6 + z * 1.2);
   float a = mix(aa, ab, m) * (.45 + .55 * hash(id * 9.1)) * uReveal;
+  // keep the hero copy readable: thin out non-airship particles behind it
+  vec2 ins = min(p - uClear.xy, uClear.zw - p);
+  a *= 1. - uClearA * smoothstep(-.06, .02, min(ins.x, ins.y)) * step(mix(fa.w, fb.w, m), 1.);
   vCol = vec4(mix(pal(fa.w), pal(fb.w), m), a);
 }`;
   const FS = `#version 300 es
@@ -1203,7 +1213,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return api;
   gl.useProgram(prog);
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-  const U = {}; ['uForm', 'uA', 'uB', 'uRows', 'uMix', 'uTime', 'uAsp', 'uPx', 'uReveal', 'uFlip', 'uRectA', 'uRectB', 'uParA', 'uParB', 'uMouse', 'uBlast', 'uBand', 'uShip'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+  const U = {}; ['uForm', 'uA', 'uB', 'uRows', 'uMix', 'uTime', 'uAsp', 'uPx', 'uReveal', 'uFlip', 'uRectA', 'uRectB', 'uParA', 'uParB', 'uMouse', 'uBlast', 'uBand', 'uShip', 'uClear', 'uClearA', 'uShipS'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
   const tex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
   [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((p) => gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST));
@@ -1449,7 +1459,16 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     mouseOn += (target - mouseOn) * Math.min(1, dt * 4);
     if (blast[2] >= 0) { blast[2] += dt; if (blast[2] > 1.7) blast[2] = -1; }
     const sx = innerWidth < 720 ? asp * .6 * Math.sin(shipT * .045) : asp * (.52 + .26 * Math.sin(shipT * .045));
-    const sy = innerWidth < 720 ? -.6 + .02 * Math.sin(shipT * .7) : .36 + .03 * Math.sin(shipT * .7);
+    const phone = innerWidth < 720, hint = $('.hero .hint'), lede = $('.hero .lede');
+    // phones: the airship flies in its own lane under the hint, never over the copy
+    const sy = phone && hint ? toView(0, hint.getBoundingClientRect().bottom + 50)[1] + .012 * Math.sin(shipT * .7) : .36 + .03 * Math.sin(shipT * .7);
+    const heroW = (a === 0 ? 1 - m : 0) + (b === 0 ? m : 0);
+    if (lede && hint) {
+      const r1 = lede.getBoundingClientRect(), r2 = hint.getBoundingClientRect(), pad = 12;
+      const [x0, y1] = toView(Math.min(r1.left, r2.left) - pad, r1.top - pad), [x1, y0] = toView(Math.max(r1.right, r2.right) + pad, r2.bottom + pad);
+      gl.uniform4f(U.uClear, x0, y0, x1, y1);
+    }
+    gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
     flip += ((Math.cos(shipT * .045) >= 0 ? 1 : -1) - flip) * Math.min(1, dt * 2);
     const band = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
     gl.clearColor(.031, .035, .039, 1); gl.clear(gl.COLOR_BUFFER_BIT);
