@@ -99,7 +99,7 @@ components:
 
 ## Overview
 
-The category standard played straight, at the craft level of Linear, Vercel and Apple product pages: one near-black world, one typeface, hairline structure. The "product" on show is Dhaka's live air, and the whole page is drawn in it. A single full-screen WebGL2 canvas holds one cloud of PM2.5 particles (65,536, or 32,768 on small or low-core devices). The same particles reform, section by section, into the hero smog and a particle airship, the live AQI numeral, the lungs ring, the 48-hour columns, the problem-tab figures, the 2027 plan and the closing Bangla line. How dense the hero smog is follows the live PM2.5 reading. The page refuses neon glows, gradient blobs, glass cards, countdowns, sponsor walls and eyebrow labels.
+One near-black world, one typeface, hairline structure. The "product" on show is Dhaka's live air, and the whole page is drawn in it. A single full-screen WebGL2 canvas holds one cloud of PM2.5 particles (65,536, or 32,768 on small or low-core devices). The same particles reform, section by section, into the hero smog and a particle airship, the live AQI numeral, the lungs ring, the 48-hour columns, the problem-tab figures, the 2027 plan and the closing Bangla line. How dense the hero smog is follows the live PM2.5 reading. The page refuses neon glows, gradient blobs, glass cards, countdowns, sponsor walls and eyebrow labels.
 
 ## Colors
 
@@ -117,7 +117,7 @@ A 1200 px column with a fluid gutter, drawn over the fixed particle canvas. Ever
 
 ## Elevation & Depth
 
-Depth comes from the particle field and from surface steps (`bg` → `bg-raised` → `bg-raised-2`), not from shadows. Particles are additively blended, so dense areas read brighter, and they sit behind all text. Sections whose formation shows through (the tab panels) keep a transparent background once the particle engine is running. The only shadows are on floating UI: the command menu (0 24px 64px -16px black 70 %) and the example alert card. The nav gains a blurred `bg` at 82 % only once the page scrolls, for legibility over the particles.
+Depth comes from the particle field and from surface steps (`bg` → `bg-raised` → `bg-raised-2`), not from shadows. Particles are additively blended, so dense areas read brighter, and they sit behind all text. Sections whose formation shows through (the tab panels) keep a transparent background once the particle engine is running. The only shadow is on the example alert card. The nav gains a blurred `bg` at 82 % only once the page scrolls, for legibility over the particles.
 
 ## Particle system
 
@@ -131,17 +131,16 @@ Depth comes from the particle field and from surface steps (`bg` → `bg-raised`
 
 ## Shapes
 
-Radii: `s` 6 px for small boxes, `m` 10 px for menu rows, `l` 16 px for panels and the dialog, `pill` for buttons and chips. Nested radii stay concentric (menu rows at 10 px inside 6 px padding in a 16 px dialog). Circles mark points in data (AQI dot, timeline markers, scrub head).
+Radii: `s` 6 px for small boxes, `m` 10 px for menu rows, `l` 16 px for panels and the dialog, `pill` for buttons and chips. Nested radii stay concentric . Circles mark points in data (AQI dot, timeline markers, scrub head).
 
 ## Components
 
-- **Buttons:** primary is solid `ink` on `bg`, ghost is a hairline pill. Both are 44 px tall, press to `scale(0.96)` in 160 ms, and change colour on hover only for `(hover: hover) and (pointer: fine)`. Labels are Title Case, following Vercel's Web Interface Guidelines.
+- **Buttons:** primary is solid `ink` on `bg`, ghost is a hairline pill. Both are 44 px tall, press to `scale(0.96)` in 160 ms, and change colour on hover only for `(hover: hover) and (pointer: fine)`. Labels are sentence case.
 - **Live readings bar:** hairline cells, label in `label` style over a 15 px value, with the global Pause control at the end.
 - **Data panel:** the hairline grid described in Layout. The big AQI figure is a particle numeral in the live band colour, with a proportional 9rem DOM numeral as the fallback.
 - **Tabs:** ARIA tabs with arrow keys and Home/End. Selection is shown by `bg-raised-2` plus `ink`; on mobile, by a 2 px bottom rule. Each tab carries a title and a one-line description, never a label above it.
 - **Timeline:** a hairline with three markers; the current stage's marker is filled `ink`, and the rest are outlined with `ink-2` headings.
-- **Command menu (Cmd/Ctrl+K):** a native dialog with combobox and listbox semantics. It opens and closes with no animation because it is keyboard-triggered.
-- **Motion:** one authored entrance (the particles resolve from black and headline characters rise in sequence, 22 ms apart, ease `cubic-bezier(0.16, 1, 0.3, 1)`). The statement lights word by word with scroll; the 48-hour scrub moves a marker through 48 particle columns, one per hour. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
+- **Motion:** one entrance (the particles fade in and the headline rises once, ease `cubic-bezier(0.16, 1, 0.3, 1)`). The statement lights word by word with scroll; the 48-hour scrub moves a marker through 48 particle columns, one per hour. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 

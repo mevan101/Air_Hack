@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
@@ -34,8 +32,8 @@ It is about one city's air, and that air is measurable right now. The site can s
 
 - Name: "Air Hackathon 2027". Organiser: Cedar Initiative.
 - Cedar Initiative logo: `assets/cedar-initiative-logo.svg` (green mark #1a5029 with black wordmark), supplied by the user.
-- **Standing direction (chosen 2026-11-16):** the category standard, played straight: a polished tech-event landing page with no cultural costume. Craft bar: Linear, Vercel and Apple product pages. Offered alternatives (a Bangla TV-broadcast world, a rickshaw-art world) were declined.
-- Interactive pieces to keep: the live smog sky (WebGL), the 48-hour PM2.5 scrub, the breath counter, the airship, the command menu, city sound and the intro.
+- **Standing direction (chosen 2026-11-16):** the category standard, played straight: a polished tech-event landing page with no cultural costume. Offered alternatives (a Bangla TV-broadcast world, a rickshaw-art world) were declined.
+- Interactive pieces to keep: the particle field driven by live PM2.5, the 48-hour scrub, the breath counter and the airship. The command menu, city sound and loading intro were removed on 2026-12-08 because they read as template features on a one-page event site.
 - Earlier site had a playful illustrated Dhaka scene with an airship carrying the Cedar flag; the user liked it as "an experience". The airship is a known, liked element.
 
 ## Evidence on Hand
