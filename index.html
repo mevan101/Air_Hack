@@ -186,6 +186,10 @@
     .nav ul { display: flex; gap: 4px; list-style: none; padding: 0; }
     .nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.875rem; }
     .nav-end { display: flex; align-items: center; gap: 8px; }
+    .nav-menu { display: none; width: 44px; height: 44px; }
+    .nav-menu path { transition: d 200ms var(--ease-out); }
+    .nav.open .nav-menu .l1 { d: path("M4 4l10 10"); }
+    .nav.open .nav-menu .l2 { d: path("M4 14L14 4"); }
 
     /* Hero */
     .hero { position: relative; height: 100svh; min-height: 620px; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); padding-top: var(--nav-h); isolation: isolate; }
@@ -314,6 +318,7 @@
     .ar-pol-m .hi { color: var(--ink); font-weight: 550; }
     .ar-pol-s { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.45; }
     .areas .ar-foot { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 16px clamp(16px, 2vw, 24px); max-width: none; }
+    .ar-side:has(.ar-list:empty) .ar-cap { display: none; }
     @media (max-width: 860px) {
       .areas { grid-template-columns: minmax(0, 1fr); }
       .ar-side { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -454,7 +459,7 @@
     .foot h2 { font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); margin-bottom: 12px; }
     .foot ul { list-style: none; padding: 0; display: grid; gap: 2px; }
     .foot ul a { display: inline-flex; min-height: 32px; align-items: center; font-size: 0.875rem; }
-    .foot-src { display: grid; gap: 10px; font-size: 0.8125rem; color: var(--ink-2); }
+    .foot-src { display: grid; align-content: start; gap: 10px; font-size: 0.8125rem; color: var(--ink-2); }
     .foot-src a { color: var(--ink); }
 
     /* Toast */
@@ -464,6 +469,13 @@
     /* Responsive */
     @media (max-width: 1000px) {
       .nav ul { display: none; }
+      .nav-menu { display: inline-grid; }
+      .nav.open { background: var(--bg); border-color: var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nav.open ul { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px max(16px, env(safe-area-inset-left)) 16px; background: var(--bg); box-shadow: 0 24px 48px rgb(0 0 0 / .5); border-bottom: 1px solid var(--line); }
+      .nav.open ul a { display: flex; min-height: 48px; padding: 0 4px; font-size: 1.0625rem; color: var(--ink); border-bottom: 1px solid var(--line); }
+      .nav.open li:last-child a { border-bottom: 0; }
+      .cell { padding-inline: 12px; }
+      .still-btn { padding-left: 12px; }
       .g-aqi { grid-column: span 12; grid-row: auto; border-right: 0; }
       .g-scale, .g-reads { grid-column: span 12; }
       .breath { grid-template-columns: minmax(0, 1fr); }
@@ -505,6 +517,12 @@
       .day-top { flex-direction: column; gap: 16px; }
       .day-now { text-align: left; }
       .day-val { justify-content: flex-start; }
+    }
+    @media (max-width: 400px) {
+      .ar-list { grid-template-columns: minmax(0, 1fr); }
+      .tablist { grid-template-columns: minmax(0, 1fr); }
+      .tab { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+      .tab:last-child { border-bottom: 0; }
     }
   </style>
 </head>
@@ -681,7 +699,7 @@
 <nav class="nav" id="nav" aria-label="Primary">
   <div class="wrap">
     <a class="brand" href="#top" translate="no">Air Hackathon <span class="yr">2027</span></a>
-    <ul>
+    <ul id="nav-list">
       <li><a class="link" href="#air">Live air</a></li>
       <li><a class="link" href="#areas">By place</a></li>
       <li><a class="link" href="#breath">Your breath</a></li>
@@ -690,6 +708,9 @@
       <li><a class="link" href="#plan">Plan</a></li>
     </ul>
     <div class="nav-end">
+      <button class="icon-btn nav-menu" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Sections">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h12"/><path class="l2" d="M3 12h12"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm nav-cta" href="https://cedar-initiative.org" rel="noopener">Follow Cedar</a>
     </div>
   </div>
@@ -875,7 +896,7 @@
         <div class="panel" role="tabpanel" id="p-1" aria-labelledby="t-1">
           <div class="panel-viz viz-sense" aria-hidden="true">
             <figure class="cellpair">
-              <div><div class="cellbox cell-model" id="cell-model"></div><p>What the model reports: one number for a cell about 10&nbsp;km across</p></div>
+              <div><div class="cellbox cell-model" id="cell-model"></div><p>What the model reports: one number for a cell about 40&nbsp;km across</p></div>
               <div><svg class="cellbox cell-streets" id="cell-streets" viewBox="0 0 100 100"></svg><p>What streets inside it might breathe (illustrative)</p></div>
             </figure>
           </div>
@@ -1116,7 +1137,8 @@ const Air = (() => {
         $('#statement').textContent = 'Dhaka breathes some of the dirtiest air of any major city. Air Hackathon 2027 is about building things that bring that down.';
       }
     }
-    if (wx.status === 'fulfilled') {
+    if (wx.status !== 'fulfilled') ['[data-temp]', '[data-hum]', '[data-wind]'].forEach((k) => { if ($(k).textContent === '…') set(k, '–'); });
+    else {
       const c = wx.value.current || {};
       if (c.temperature_2m != null) set('[data-temp]', nf1.format(c.temperature_2m));
       if (c.relative_humidity_2m != null) set('[data-hum]', nf0.format(c.relative_humidity_2m));
@@ -1610,7 +1632,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   const toView = (x, y) => [(x / innerWidth * 2 - 1) * asp, 1 - y / H * 2];
   addEventListener('pointermove', (e) => { mouse = toView(e.clientX, e.clientY); lastPtr = performance.now(); kick(); }, { passive: true });
   addEventListener('click', (e) => {
-    if (e.target.closest('a,button,input,dialog,[role="tab"],.grid,.tabs,.nav,.livebar,footer,.alert,.counters')) return;
+    if (e.target.closest('a,button,input,dialog,[role="tab"],.grid,.areas,.tabs,.nav,.livebar,footer,.alert,.counters')) return;
     const [x, y] = toView(e.clientX, e.clientY); blast = [x, y, 0]; kick();
   });
   let tabFrom = 0, tabTo = 0, tabT = 1;
@@ -1699,6 +1721,13 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = $('.nav-menu');
+  const open = (on) => { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-label', on ? 'Close sections' : 'Sections'); };
+  btn.addEventListener('click', () => open(!nav.classList.contains('open')));
+  $('#nav-list').addEventListener('click', (e) => { if (e.target.closest('a')) open(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target)) open(false); });
+  matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) open(false); });
 })();
 
 /* Statement: words light up with scroll */
