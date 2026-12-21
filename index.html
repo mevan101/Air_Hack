@@ -270,6 +270,58 @@
     .reading dt { font-size: 0.8125rem; color: var(--ink-2); }
     .reading dd { margin-top: 6px; font-size: 1.375rem; font-weight: 550; letter-spacing: -0.02em; }
     .reading dd small { font-size: 0.8125rem; color: var(--ink-2); font-weight: 400; letter-spacing: 0; }
+    .aqi-meta { margin-top: 10px; font-size: 0.875rem; color: var(--ink-2); }
+    .aqi-meta:empty { display: none; }
+    .reading .sub { margin-top: 4px; font-size: 0.75rem; color: var(--ink-2); min-height: 1em; }
+    .scale-ticks span:last-child { display: flex; justify-content: space-between; }
+    .scale-ticks em { font-style: normal; }
+    /* Across Bangladesh */
+    .areas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border: 1px solid var(--line); border-radius: var(--r-l); overflow: clip; background: var(--bg-1); }
+    .ar-side { border-right: 1px solid var(--line); padding: clamp(16px, 2vw, 24px) 0; min-width: 0; }
+    .ar-cap { padding: 0 clamp(16px, 2vw, 24px) 10px; }
+    .ar-list { list-style: none; margin: 0; padding: 0; }
+    .ar-btn { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; grid-template-areas: "n v" "b b"; gap: 6px 12px; padding: 10px clamp(16px, 2vw, 24px); cursor: pointer; border-left: 2px solid transparent; }
+    .ar-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+    .ar-btn[aria-pressed="true"] { background: var(--bg-2); border-left-color: var(--c); }
+    @media (hover: hover) and (pointer: fine) { .ar-btn:hover { background: var(--bg-2); } }
+    .ar-n { grid-area: n; font-weight: 550; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+    .ar-n small { color: var(--ink-2); font-weight: 400; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ar-v { grid-area: v; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .ar-bar { grid-area: b; height: 4px; border-radius: 4px; background: var(--line); overflow: clip; }
+    .ar-bar i { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: inherit; }
+    .ar-detail { padding: clamp(20px, 2.4vw, 32px); min-width: 0; }
+    .ar-wait { color: var(--ink-2); }
+    .ar-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+    .ar-head h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.02em; line-height: 1.1; }
+    .ar-head p { color: var(--ink-2); font-size: 0.875rem; margin-top: 6px; }
+    .ar-head .ar-big { margin-top: 0; color: var(--ink); font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.9; display: flex; align-items: center; gap: 10px; }
+    .ar-head .ar-big .dot { width: 10px; height: 10px; background: var(--c); }
+    .ar-spark { margin-top: 20px; }
+    .ar-spark svg { display: block; width: 100%; height: 72px; overflow: visible; }
+    .ar-spark .p { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .ar-spark .f { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+    .ar-spark .w { stroke: var(--aqi-1); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+    .ar-spark .n { stroke: var(--line-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .ar-spark p { font-size: 0.75rem; color: var(--ink-2); margin-top: 6px; }
+    .ar-pols { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+    .ar-pol { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+    .ar-pol-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .ar-pol-h b { font-weight: 600; }
+    .ar-pol-h b small, .ar-pol-h span small { color: var(--ink-2); font-weight: 400; font-size: 0.8125rem; }
+    .ar-pol-h span { font-variant-numeric: tabular-nums; font-weight: 550; white-space: nowrap; }
+    .ar-pol .ar-bar { grid-area: auto; height: 3px; }
+    .ar-pol-m { font-size: 0.8125rem; display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
+    .ar-pol-m .hi { color: var(--ink); font-weight: 550; }
+    .ar-pol-s { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.45; }
+    .areas .ar-foot { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 16px clamp(16px, 2vw, 24px); max-width: none; }
+    @media (max-width: 860px) {
+      .areas { grid-template-columns: minmax(0, 1fr); }
+      .ar-side { border-right: 0; border-bottom: 1px solid var(--line); }
+      .ar-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ar-btn { grid-template-columns: minmax(0, 1fr) auto; }
+      .ar-n small { display: none; }
+      .ar-pols { grid-template-columns: minmax(0, 1fr); }
+    }
     .air-status { color: var(--smog); font-size: 0.875rem; }
     .air-status:empty { display: none; }
     .src { font-size: 0.8125rem; color: var(--ink-2); max-width: 70ch; }
@@ -444,7 +496,8 @@
       .g-reads > div:nth-child(3n) { border-right: 1px solid var(--line); }
       .g-reads > div:nth-child(2n) { border-right: 0; }
       .g-reads > div:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
-      .g-reads > div:nth-last-child(-n+2) { border-bottom: 0; }
+      .g-reads > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .g-reads > div:last-child { grid-column: span 2; border-bottom: 0; }
       .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .steps::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
       .steps::after { left: 5px; top: 0; width: 1px; height: 40px; }
@@ -630,6 +683,7 @@
     <a class="brand" href="#top" translate="no">Air Hackathon <span class="yr">2027</span></a>
     <ul>
       <li><a class="link" href="#air">Live air</a></li>
+      <li><a class="link" href="#areas">By place</a></li>
       <li><a class="link" href="#breath">Your breath</a></li>
       <li><a class="link" href="#day">48 hours</a></li>
       <li><a class="link" href="#build">Problems</a></li>
@@ -660,7 +714,7 @@
       <dl aria-label="Live air in Dhaka">
         <div class="cell"><dt><span class="dot" data-band></span><span><span data-city>Dhaka</span>, live</span></dt><dd data-clock>…</dd></div>
         <div class="cell"><dt>US AQI</dt><dd><span data-aqi>…</span> <small data-band-name></small></dd></div>
-        <div class="cell"><dt>PM2.5</dt><dd><span data-pm>…</span> <small>µg/m³</small></dd></div>
+        <div class="cell"><dt>PM2.5, this hour</dt><dd><span data-pm>…</span> <small>µg/m³</small></dd></div>
         <div class="cell"><dt>WHO 24-h limit</dt><dd data-multx>…</dd></div>
         <div class="cell"><dt>Wind</dt><dd><span data-wind>…</span> <small>km/h <span data-wind-dir></span></small></dd></div>
       </dl>
@@ -677,7 +731,7 @@
   <section class="statement solid" aria-label="Why this hackathon">
     <div class="wrap statement-grid">
       <div>
-      <p id="statement">Dhaka breathes some of the dirtiest air of any major city. Right now PM2.5 here is <span class="num-hi" data-pm>…</span> µg/m³, <span class="num-hi" data-mult>…</span> times the WHO’s 24-hour guideline. Air Hackathon 2027 is about building things that bring that number down.</p>
+      <p id="statement">Dhaka breathes some of the dirtiest air of any major city. Over the past day PM2.5 here averaged <span class="num-hi" data-pm24>…</span> µg/m³, <span class="num-hi" data-mult>…</span> times the WHO’s 24-hour guideline. Air Hackathon 2027 is about building things that bring that number down.</p>
       <p class="statement-src">Bangladesh has ranked first in IQAir’s World Air Quality Report in several recent years.</p>
       </div>
       <div class="fx-aqi"><span class="fx-aqi-num" data-aqi aria-hidden="true">…</span><p class="fx-aqi-cap">US AQI in <span data-city>Dhaka</span> right now</p></div>
@@ -688,14 +742,15 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="air-h"><span data-city>Dhaka</span>’s air, right now</h2>
-        <p>Live readings, updated every 10 minutes.</p>
+        <p>An hourly model reading for the city, checked every 10 minutes. The index is the EPA’s NowCast, so it follows the last few hours rather than the whole day.</p>
       </div>
       <div class="grid" id="air-live" aria-live="polite" aria-busy="true">
         <div class="g g-aqi">
           <div>
-            <p class="label">US Air Quality Index</p>
+            <p class="label">US Air Quality Index, NowCast</p>
             <p class="aqi-v" data-aqi>…</p>
             <p class="aqi-band"><span class="dot" data-band></span><span data-band-name>Loading…</span></p>
+            <p class="aqi-meta" data-aqi-meta></p>
           </div>
           <p class="aqi-sent" data-sentence>Fetching the latest reading.</p>
         </div>
@@ -704,22 +759,42 @@
           <div class="scale" aria-hidden="true">
             <div class="marker" data-marker><span data-marker-v>–</span><i></i></div>
             <div class="scale-bar"><i style="--c:var(--aqi-1)"></i><i style="--c:var(--aqi-2)"></i><i style="--c:var(--aqi-3)"></i><i style="--c:var(--aqi-4)"></i><i style="--c:var(--aqi-5)"></i><i style="--c:var(--aqi-6)"></i></div>
-            <div class="scale-ticks"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span></div>
+            <div class="scale-ticks"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300<em>500</em></span></div>
           </div>
         </div>
         <dl class="g g-reads">
-          <div class="reading"><dt>PM2.5</dt><dd><span data-pm>…</span> <small>µg/m³</small></dd></div>
-          <div class="reading"><dt>PM10</dt><dd><span data-pm10>…</span> <small>µg/m³</small></dd></div>
-          <div class="reading"><dt>NO₂</dt><dd><span data-no2>…</span> <small>µg/m³</small></dd></div>
-          <div class="reading"><dt>Ozone</dt><dd><span data-o3>…</span> <small>µg/m³</small></dd></div>
+          <div class="reading"><dt>PM2.5</dt><dd><span data-pm>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="pm25"></dd></div>
+          <div class="reading"><dt>PM10</dt><dd><span data-pm10>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="pm10"></dd></div>
+          <div class="reading"><dt>NO₂</dt><dd><span data-no2>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="no2"></dd></div>
+          <div class="reading"><dt>Ozone</dt><dd><span data-o3>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="o3"></dd></div>
+          <div class="reading"><dt>SO₂</dt><dd><span data-so2>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="so2"></dd></div>
+          <div class="reading"><dt>CO</dt><dd><span data-co>…</span> <small>mg/m³</small></dd><dd class="sub" data-sub="co"></dd></div>
+          <div class="reading"><dt>Dust</dt><dd><span data-dust>…</span> <small>µg/m³</small></dd><dd class="sub" data-sub="dust"></dd></div>
           <div class="reading"><dt>Temperature</dt><dd><span data-temp>…</span> <small>°C</small></dd></div>
           <div class="reading"><dt>Humidity</dt><dd><span data-hum>…</span> <small>%</small></dd></div>
         </dl>
         <div class="g g-foot">
-          <p class="src">Updated <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>, refreshed every 10 minutes. It’s a regional model, so it can’t see the difference between one street and the next.</p>
+          <p class="src">Model hour <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>. Each “index” is that pollutant’s own US AQI; the headline is the highest of them. The model works in cells about 40 km wide, so it can’t see the difference between one street and the next.</p>
           <p class="air-status" data-status role="status"></p>
           <button class="btn btn-ghost btn-sm" type="button" id="locate">Use my location</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" class="sec solid" aria-labelledby="areas-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="areas-h">Across Bangladesh</h2>
+        <p>The same model, read at twelve places at once. Pick one to see what’s in its air this hour and where each pollutant usually comes from.</p>
+      </div>
+      <div class="areas" id="areas-live" aria-busy="true">
+        <div class="ar-side">
+          <p class="label ar-cap">Worst first, by NowCast index</p>
+          <ul class="ar-list" id="ar-list" aria-label="Places, worst air first"></ul>
+        </div>
+        <div class="ar-detail" id="ar-detail" aria-live="polite"><p class="ar-wait">Fetching twelve places…</p></div>
+        <p class="ar-foot src">Each place is one model cell about 40 km wide. Dhaka, Gazipur and Narayanganj can share a cell, and no cell can tell Gulshan from Old Dhaka. That takes ground monitors. Sub-indices use the EPA’s 2024 breakpoints; WHO comparisons use 24-hour means (8-hour for ozone).</p>
       </div>
     </div>
   </section>
@@ -873,6 +948,7 @@
       <h2>On this page</h2>
       <ul>
         <li><a class="link" href="#air">Live air</a></li>
+        <li><a class="link" href="#areas">By place</a></li>
         <li><a class="link" href="#breath">Your breath</a></li>
         <li><a class="link" href="#day">48 hours</a></li>
         <li><a class="link" href="#build">Problems</a></li>
@@ -917,6 +993,82 @@ const Motion = (() => {
   return { get still() { return still; }, set, on: (f) => subs.push(f), toggle: () => set(!still) };
 })();
 
+/* Air maths: EPA NowCast and AQI (2024 breakpoints), WHO 2021 guidelines.
+   Open-Meteo's own us_aqi is a 24-hour figure; this computes the hourly NowCast the EPA uses for "right now". */
+const AQ = (() => {
+  // [C low, C high, I low, I high]. PM in µg/m³, O3 and CO in ppm, NO2 and SO2 in ppb.
+  const BP = {
+    pm25: [[0, 9, 0, 50], [9.1, 35.4, 51, 100], [35.5, 55.4, 101, 150], [55.5, 125.4, 151, 200], [125.5, 225.4, 201, 300], [225.5, 325.4, 301, 500]],
+    pm10: [[0, 54, 0, 50], [55, 154, 51, 100], [155, 254, 101, 150], [255, 354, 151, 200], [355, 424, 201, 300], [425, 604, 301, 500]],
+    o3: [[0, .054, 0, 50], [.055, .07, 51, 100], [.071, .085, 101, 150], [.086, .105, 151, 200], [.106, .2, 201, 300]],
+    no2: [[0, 53, 0, 50], [54, 100, 51, 100], [101, 360, 101, 150], [361, 649, 151, 200], [650, 1249, 201, 300], [1250, 2049, 301, 500]],
+    so2: [[0, 35, 0, 50], [36, 75, 51, 100], [76, 185, 101, 150], [186, 304, 151, 200], [305, 604, 201, 300], [605, 1004, 301, 500]],
+    co: [[0, 4.4, 0, 50], [4.5, 9.4, 51, 100], [9.5, 12.4, 101, 150], [12.5, 15.4, 151, 200], [15.5, 30.4, 201, 300], [30.5, 50.4, 301, 500]],
+  };
+  const DIG = { pm25: 1, pm10: 0, o3: 3, no2: 0, so2: 0, co: 1 };
+  // µg/m³ to the unit the breakpoints use (25 °C, 1 atm)
+  const CONV = { pm25: (v) => v, pm10: (v) => v, o3: (v) => v * 24.45 / 48 / 1000, no2: (v) => v * 24.45 / 46.01, so2: (v) => v * 24.45 / 64.07, co: (v) => v * 24.45 / 28.01 / 1000 };
+  function index(k, ug) {
+    if (ug == null || !isFinite(ug)) return null;
+    const f = 10 ** DIG[k], c = Math.floor(Math.max(0, CONV[k](ug)) * f) / f, t = BP[k];
+    for (const [cl, ch, il, ih] of t) if (c <= ch) return Math.round((ih - il) / (ch - cl) * (Math.max(c, cl) - cl) + il);
+    return t[t.length - 1][3];
+  }
+  const ok = (v) => v != null && isFinite(v);
+  // EPA NowCast for particles: last 12 hours, weight = max(min/max, 0.5); needs 2 of the last 3 hours
+  function nowcast(a, i) {
+    if (!a || i < 0) return null;
+    const c = []; for (let k = 0; k < 12; k++) c.push(i - k >= 0 && ok(a[i - k]) ? a[i - k] : null);
+    if (c.slice(0, 3).filter(ok).length < 2) return null;
+    const v = c.filter(ok), hi = Math.max(...v), lo = Math.min(...v);
+    if (hi <= 0) return 0;
+    const w = Math.max(lo / hi, .5); let num = 0, den = 0;
+    c.forEach((x, k) => { if (ok(x)) { num += x * w ** k; den += w ** k; } });
+    return num / den;
+  }
+  function mean(a, i, n) {
+    if (!a || i < 0) return null;
+    let s = 0, m = 0; for (let k = Math.max(0, i - n + 1); k <= i; k++) if (ok(a[k])) { s += a[k]; m++; }
+    return m >= Math.ceil(n * .75) ? s / m : null;
+  }
+  // What each pollutant is and its WHO 2021 guideline (µg/m³) over its averaging period
+  const POL = {
+    pm25: { key: 'pm2_5', name: 'PM2.5', long: 'Fine particles', who: 15, per: 24, src: 'Smoke from brick kilns, diesel engines and burning rubbish. Small enough to pass from the lungs into the blood.' },
+    pm10: { key: 'pm10', name: 'PM10', long: 'Coarse particles', who: 45, per: 24, src: 'Road dust and construction, plus all of the fine particles above.' },
+    no2: { key: 'nitrogen_dioxide', name: 'NO₂', long: 'Nitrogen dioxide', who: 25, per: 24, src: 'Mostly traffic and diesel generators. It inflames the airways.' },
+    o3: { key: 'ozone', name: 'O₃', long: 'Ozone', who: 100, per: 8, src: 'Not emitted directly: sunlight cooks it out of exhaust gases, so it peaks in the afternoon.' },
+    so2: { key: 'sulphur_dioxide', name: 'SO₂', long: 'Sulphur dioxide', who: 40, per: 24, src: 'Burning coal and high-sulphur fuel oil, including in brick kilns.' },
+    co: { key: 'carbon_monoxide', name: 'CO', long: 'Carbon monoxide', who: 4000, per: 24, src: 'Fuel burnt without enough air: engines, kilns, cooking fires.' },
+  };
+  // Everything for hour i of an Open-Meteo hourly block
+  function compute(h, i) {
+    if (!h || i < 0) return null;
+    const g = (k) => h[k] || [];
+    const avg = { pm25: nowcast(g('pm2_5'), i), pm10: nowcast(g('pm10'), i), o3: mean(g('ozone'), i, 8), co: mean(g('carbon_monoxide'), i, 8), no2: g('nitrogen_dioxide')[i], so2: g('sulphur_dioxide')[i] };
+    const subs = {}; let aqi = null, dom = null;
+    for (const k of Object.keys(POL)) {
+      const p = POL[k], now = g(p.key)[i], s = index(k, avg[k]), w = mean(g(p.key), i, p.per);
+      subs[k] = { now: ok(now) ? now : null, aqi: s, who: ok(w) ? w / p.who : null };
+      if (s != null && (aqi == null || s > aqi)) { aqi = s; dom = k; }
+    }
+    const dust = g('dust')[i], pm10 = g('pm10')[i];
+    return { subs, aqi, dom, pm24: mean(g('pm2_5'), i, 24), pmNow: ok(g('pm2_5')[i]) ? g('pm2_5')[i] : null, dust: ok(dust) ? dust : null, dustShare: ok(dust) && pm10 > 0 ? Math.min(1, dust / pm10) : null };
+  }
+  // Index of the model's current hour in the hourly block
+  function hourIndex(d) {
+    const h = d.hourly, c = d.current || {};
+    if (!h || !h.time) return -1;
+    let i = c.time ? h.time.indexOf(c.time.slice(0, 13) + ':00') : -1;
+    if (i < 0) {
+      const nowMs = Date.now() + (d.utc_offset_seconds || 0) * 1000;
+      i = h.time.findIndex((t) => Date.parse(t + 'Z') > nowMs) - 1; if (i < 0) i = h.time.length - 1;
+    }
+    return i;
+  }
+  const HOURLY = 'pm2_5,pm10,nitrogen_dioxide,ozone,sulphur_dioxide,carbon_monoxide,dust';
+  return { index, nowcast, mean, compute, hourIndex, POL, HOURLY };
+})();
+
 /* Live air data */
 const Air = (() => {
   const DHAKA = { lat: 23.8103, lon: 90.4125, name: 'Dhaka' };
@@ -930,11 +1082,12 @@ const Air = (() => {
   const set = (sel, txt) => $$(sel).forEach((el) => { if (el.textContent !== txt) el.textContent = txt; });
   const subs = [];
   let place = { ...DHAKA }, timer = 0, tz = 'Asia/Dhaka';
-  const state = { pm: null, aqi: null, band: null, hourly: null, wind: null };
+  const state = { pm: null, pm24: null, aqi: null, aqi24: null, dom: null, subs: null, band: null, hourly: null, wind: null };
   const band = (aqi) => BANDS.find((b) => aqi <= b.max);
   const pmBand = (pm) => BANDS[PM_BANDS.findIndex((m) => pm <= m)];
+  // Position on the drawn scale: 0–200 in 50s, 200–300, then 300–500 in the last segment
   function aqiPos(aqi) {
-    const st = [0, 50, 100, 150, 200, 300, 400], w = [50, 50, 50, 50, 100, 100];
+    const st = [0, 50, 100, 150, 200, 300, 500], w = [50, 50, 50, 50, 100, 100];
     let acc = 0;
     for (let i = 0; i < w.length; i++) { if (aqi <= st[i + 1]) return (acc + (aqi - st[i]) / (st[i + 1] - st[i]) * w[i]) / 4; acc += w[i]; }
     return 100;
@@ -944,10 +1097,11 @@ const Air = (() => {
   let cf = null;
   function clock() { try { cf = cf || new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit', timeZone: tz, timeZoneName: 'short' }); set('[data-clock]', cf.format(new Date())); } catch (e) {} }
   setInterval(clock, 15000); clock();
+  const hourFmt = (ms) => { try { return new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: 'short' }).format(ms); } catch (e) { return new Date(ms).toISOString().slice(11, 16) + ' UTC'; } };
 
   async function load() {
     const { lat, lon } = place;
-    const aqURL = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10,nitrogen_dioxide,ozone&hourly=pm2_5&past_days=1&forecast_days=2&timezone=auto`;
+    const aqURL = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5&hourly=${AQ.HOURLY}&past_days=1&forecast_days=2&timezone=auto`;
     const wxURL = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&timezone=auto`;
     const [aq, wx] = await Promise.allSettled([getJSON(aqURL), getJSON(wxURL)]);
     $('#air-live').setAttribute('aria-busy', 'false');
@@ -975,38 +1129,55 @@ const Air = (() => {
   }
 
   function render(d) {
-    const c = d.current || {};
+    const c = d.current || {}, h = d.hourly;
     if (d.timezone && d.timezone !== tz) { tz = d.timezone; cf = null; }
     clock(); set('[data-status]', '');
-    if (c.us_aqi != null) {
-      const b = band(c.us_aqi); state.aqi = c.us_aqi; state.band = b;
-      set('[data-aqi]', nf0.format(c.us_aqi)); set('[data-band-name]', b.name); set('[data-marker-v]', nf0.format(c.us_aqi));
+    const i = AQ.hourIndex(d), r = AQ.compute(h, i);
+    // Headline: hourly NowCast. Fall back to the service's 24-hour index if the hourly series is short.
+    const aqi = r && r.aqi != null ? r.aqi : c.us_aqi;
+    state.aqi24 = c.us_aqi ?? null; state.dom = r && r.aqi != null ? r.dom : 'pm25'; state.subs = r ? r.subs : null;
+    if (aqi != null) {
+      const b = band(aqi); state.aqi = aqi; state.band = b;
+      set('[data-aqi]', nf0.format(aqi)); set('[data-band-name]', b.name); set('[data-marker-v]', nf0.format(aqi));
       document.documentElement.style.setProperty('--band', b.c);
-      $('[data-marker]').style.setProperty('--pos', aqiPos(c.us_aqi) + '%');
+      $('[data-marker]').style.setProperty('--pos', aqiPos(aqi) + '%');
+      const dn = AQ.POL[state.dom].name;
+      set('[data-aqi-meta]', r && r.aqi != null
+        ? `Driven by ${dn}.${state.aqi24 != null ? ` The 24-hour average index is ${nf0.format(state.aqi24)}.` : ''}`
+        : '24-hour average index.');
+      set('[data-dom]', dn);
     }
-    if (c.pm2_5 != null) {
-      const pm = c.pm2_5, mult = pm / WHO; state.pm = pm; document.documentElement.classList.remove('no-air');
-      set('[data-pm]', fpm(pm)); set('[data-mult]', nf1.format(mult));
+    const pm = r && r.pmNow != null ? r.pmNow : c.pm2_5;
+    if (pm != null) {
+      // WHO's guideline is a 24-hour mean, so compare it with a 24-hour mean
+      const pm24 = r && r.pm24 != null ? r.pm24 : pm, mult = pm24 / WHO;
+      state.pm = pm; state.pm24 = pm24; document.documentElement.classList.remove('no-air');
+      set('[data-pm]', fpm(pm)); set('[data-pm24]', fpm(pm24)); set('[data-mult]', nf1.format(mult));
       set('[data-multx]', mult >= 1.05 ? nf1.format(mult) + '× over' : 'Within');
       $$('[data-sentence]').forEach((el) => {
-        el.innerHTML = mult >= 1.05
-          ? `PM2.5 is <b>${fpm(pm)} µg/m³</b>, ${nf1.format(mult)} times the WHO 24-hour guideline of 15 µg/m³.`
-          : `PM2.5 is <b>${fpm(pm)} µg/m³</b>, within the WHO 24-hour guideline of 15 µg/m³.`;
+        el.innerHTML = (mult >= 1.05
+          ? `Over the past 24 hours PM2.5 averaged <b>${fpm(pm24)} µg/m³</b>, ${nf1.format(mult)} times the WHO 24-hour guideline of 15.`
+          : `Over the past 24 hours PM2.5 averaged <b>${fpm(pm24)} µg/m³</b>, within the WHO 24-hour guideline of 15.`)
+          + ` This hour it’s ${fpm(pm)}.`;
       });
     }
-    if (c.pm10 != null) set('[data-pm10]', nf0.format(c.pm10));
-    if (c.nitrogen_dioxide != null) set('[data-no2]', nf0.format(c.nitrogen_dioxide));
-    if (c.ozone != null) set('[data-o3]', nf0.format(c.ozone));
+    const s = state.subs || {};
+    const val = (k, f) => (s[k] && s[k].now != null ? f(s[k].now) : '–');
+    set('[data-pm10]', val('pm10', (v) => nf0.format(v)));
+    set('[data-no2]', val('no2', (v) => nf0.format(v)));
+    set('[data-o3]', val('o3', (v) => nf0.format(v)));
+    set('[data-so2]', val('so2', (v) => nf0.format(v)));
+    set('[data-co]', val('co', (v) => nf2.format(v / 1000)));
+    set('[data-dust]', r && r.dust != null ? nf0.format(r.dust) : '–');
+    for (const k of Object.keys(AQ.POL)) set(`[data-sub="${k}"]`, s[k] && s[k].aqi != null ? `Index ${nf0.format(s[k].aqi)}` : '');
+    set('[data-sub="dust"]', r && r.dustShare != null ? `${nf0.format(r.dustShare * 100)}% of PM10` : '');
+    // Show the hour the model describes, not when the page fetched it
     const upd = $('[data-updated]');
-    upd.textContent = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: 'short' }).format(new Date());
-    upd.dateTime = new Date().toISOString();
-    const h = d.hourly;
-    if (h && h.time && h.time.length) {
-      const nowMs = Date.now() + (d.utc_offset_seconds || 0) * 1000;
-      const times = h.time.map((t) => Date.parse(t + 'Z'));
-      let iNow = times.findIndex((t) => t > nowMs) - 1; if (iNow < 0) iNow = times.length - 1;
-      const from = Math.max(0, iNow - 24), to = Math.min(times.length, iNow + 25);
-      state.hourly = { time: h.time.slice(from, to), pm: h.pm2_5.slice(from, to).map((v) => v ?? null), now: iNow - from, today: new Date(nowMs).toISOString().slice(0, 10) };
+    const ms = c.time ? Date.parse(c.time + 'Z') - (d.utc_offset_seconds || 0) * 1000 : Date.now();
+    upd.textContent = hourFmt(ms); upd.dateTime = new Date(ms).toISOString();
+    if (h && h.time && h.time.length && i >= 0) {
+      const from = Math.max(0, i - 24), to = Math.min(h.time.length, i + 25);
+      state.hourly = { time: h.time.slice(from, to), pm: h.pm2_5.slice(from, to).map((v) => v ?? null), now: i - from, today: h.time[i].slice(0, 10) };
     } else state.hourly = null;
   }
 
@@ -1035,8 +1206,101 @@ const Air = (() => {
     else locate();
   });
   return {
-    load, locate, state, pmBand, WHO, on: (f) => subs.push(f),
+    load, locate, state, pmBand, band, aqiPos, WHO, on: (f) => subs.push(f),
   };
+})();
+
+/* Across Bangladesh: one multi-location request, the same maths per place */
+(() => {
+  const PLACES = [
+    ['Dhaka', 23.8103, 90.4125, 'capital'], ['Gazipur', 23.9999, 90.4203, 'north of Dhaka'], ['Narayanganj', 23.6238, 90.5, 'south of Dhaka'],
+    ['Chattogram', 22.3569, 91.7832, 'port city'], ['Khulna', 22.8456, 89.5403, 'south-west'], ['Rajshahi', 24.3745, 88.6042, 'north-west'],
+    ['Sylhet', 24.8949, 91.8687, 'north-east'], ['Barishal', 22.701, 90.3535, 'delta'], ['Rangpur', 25.7439, 89.2752, 'far north'],
+    ['Mymensingh', 24.7471, 90.4203, 'north'], ['Cumilla', 23.4607, 91.1809, 'east'], ["Cox’s Bazar", 21.4272, 92.0058, 'coast'],
+  ];
+  const root = $('#areas-live'); if (!root) return;
+  const list = $('#ar-list'), det = $('#ar-detail');
+  let rows = [], sel = 0, timer = 0;
+  const ORDER = ['pm25', 'pm10', 'no2', 'o3', 'so2', 'co'];
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  async function load() {
+    const url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + PLACES.map((p) => p[1]).join(',')
+      + '&longitude=' + PLACES.map((p) => p[2]).join(',') + `&current=us_aqi&hourly=${AQ.HOURLY}&past_days=1&forecast_days=1&timezone=Asia%2FDhaka`;
+    try {
+      const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+      let d = await r.json(); if (!Array.isArray(d)) d = [d];
+      rows = d.map((x, k) => {
+        const i = AQ.hourIndex(x), res = AQ.compute(x.hourly, i) || {};
+        return { k, name: PLACES[k][0], note: PLACES[k][3], ...res, aqi24: (x.current || {}).us_aqi ?? null, h: x.hourly, i, time: (x.current || {}).time };
+      }).filter((x) => x.aqi != null);
+      if (!rows.length) throw new Error('empty');
+      paint();
+    } catch (e) {
+      if (!rows.length) det.innerHTML = '<p class="ar-wait">The air-quality service didn’t answer. Trying again in 15 minutes.</p>';
+    }
+    root.setAttribute('aria-busy', 'false');
+    clearTimeout(timer); timer = setTimeout(load, 15 * 60 * 1000);
+  }
+
+  function paint() {
+    const sorted = [...rows].sort((a, b) => b.aqi - a.aqi);
+    if (!rows.some((x) => x.k === sel)) sel = rows[0].k;
+    list.innerHTML = sorted.map((x) => {
+      const b = Air.band(x.aqi);
+      return `<li><button class="ar-btn" type="button" data-k="${x.k}" aria-pressed="${x.k === sel}" style="--c:${b.c};--w:${Air.aqiPos(x.aqi).toFixed(1)}%">`
+        + `<span class="ar-n">${esc(x.name)} <small>${esc(x.note)}</small></span><span class="ar-v">${nf0.format(x.aqi)}<span class="vh">, ${esc(b.name)}, mostly ${AQ.POL[x.dom].name}</span></span>`
+        + '<span class="ar-bar" aria-hidden="true"><i></i></span></button></li>';
+    }).join('');
+    detail();
+  }
+
+  function spark(x) {
+    const a = x.h.pm2_5 || [], from = Math.max(0, x.i - 24), v = a.slice(from).map((y) => y ?? null);
+    const vals = v.filter((y) => y != null); if (vals.length < 3) return '';
+    const max = Math.max(Air.WHO * 2, ...vals) * 1.1, n = v.length - 1, now = x.i - from;
+    const pt = (y, j) => `${(j / n * 300).toFixed(1)} ${(60 - y / max * 60).toFixed(1)}`;
+    const path = (s, e) => v.slice(s, e + 1).map((y, j) => (y == null ? '' : (j ? 'L' : 'M') + pt(y, s + j))).join('');
+    const wy = (60 - Air.WHO / max * 60).toFixed(1), nx = (now / n * 300).toFixed(1);
+    const peak = Math.max(...vals);
+    return `<div class="ar-spark"><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="PM2.5 at ${esc(x.name)}: past 24 hours and the model's forecast. Peak ${nf0.format(peak)} µg/m³; WHO guideline 15.">`
+      + `<line class="w" x1="0" x2="300" y1="${wy}" y2="${wy}"/><line class="n" x1="${nx}" x2="${nx}" y1="0" y2="60"/>`
+      + `<path class="p" d="${path(0, now)}"/><path class="f" d="${path(now, n)}"/></svg>`
+      + `<p>PM2.5, past 24 hours (solid) and forecast (dashed). Dotted line: WHO 24-hour guideline.</p></div>`;
+  }
+
+  function detail() {
+    const x = rows.find((r) => r.k === sel); if (!x) return;
+    const b = Air.band(x.aqi), s = x.subs;
+    const pols = ORDER.map((k) => {
+      const p = AQ.POL[k], q = s[k] || {};
+      const now = q.now == null ? '–' : k === 'co' ? nf2.format(q.now / 1000) : k === 'pm25' ? fpm(q.now) : nf0.format(q.now);
+      const unit = k === 'co' ? 'mg/m³' : 'µg/m³';
+      const qb = q.aqi != null ? Air.band(q.aqi) : null;
+      const who = q.who == null ? 'No WHO comparison' : q.who >= 1.05 ? `<span class="hi">${nf1.format(q.who)}×</span> WHO ${p.per}-h guideline` : `Within WHO ${p.per}-h guideline`;
+      return `<li class="ar-pol"><div class="ar-pol-h"><b>${p.name} <small>${p.long}</small></b><span>${now} <small>${unit}</small></span></div>`
+        + `<span class="ar-bar" aria-hidden="true" style="--c:${qb ? qb.c : 'var(--line)'};--w:${q.aqi != null ? Air.aqiPos(q.aqi).toFixed(1) : 0}%"><i></i></span>`
+        + `<p class="ar-pol-m"><span>${q.aqi != null ? `Index <span class="hi">${nf0.format(q.aqi)}</span>` : 'No index'}${k === x.dom ? ' · sets the headline' : ''}</span><span>${who}</span></p>`
+        + `<p class="ar-pol-s">${p.src}</p></li>`;
+    }).join('');
+    const dust = x.dust != null ? `<li class="ar-pol"><div class="ar-pol-h"><b>Dust <small>Mineral dust</small></b><span>${nf0.format(x.dust)} <small>µg/m³</small></span></div>`
+      + `<p class="ar-pol-m"><span>${x.dustShare != null ? `${nf0.format(x.dustShare * 100)}% of PM10` : ''}</span><span>Counted inside PM10</span></p>`
+      + '<p class="ar-pol-s">Wind-blown soil, and desert dust carried in from the west before the monsoon.</p></li>' : '';
+    const hr = x.time ? x.time.slice(11, 16) : '';
+    det.innerHTML = `<div class="ar-head"><div><h3>${esc(x.name)}</h3><p>${esc(b.name)}. Mostly ${AQ.POL[x.dom].name}. Model hour ${hr} Dhaka time.${x.aqi24 != null ? ` 24-hour index ${nf0.format(x.aqi24)}.` : ''}</p></div>`
+      + `<p class="ar-big" style="--c:${b.c}"><span class="dot" aria-hidden="true"></span>${nf0.format(x.aqi)}<span class="vh"> US AQI</span></p></div>`
+      + spark(x) + `<ul class="ar-pols">${pols}${dust}</ul>`;
+  }
+
+  list.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ar-btn'); if (!btn) return;
+    sel = +btn.dataset.k;
+    list.querySelectorAll('.ar-btn').forEach((el) => el.setAttribute('aria-pressed', String(+el.dataset.k === sel)));
+    detail();
+  });
+  // Fetch when the section gets close, not on page load
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+  io.observe(root);
 })();
 
 /* FX: particle renderer
@@ -1483,10 +1747,12 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   Motion.on(sync);
   let shownPm = null;
   Air.on((s) => {
-    if (s.pm == null || s.pm === shownPm) return;
-    shownPm = s.pm;
-    const cigs = s.pm / 22;
-    $('#cig-text').innerHTML = cigs >= 0.5 ? `Breathing this for a whole day is like smoking about <b>${nf1.format(cigs)} cigarettes</b>.` : 'At this level, a day of breathing is well under one cigarette.';
+    const day = s.pm24 ?? s.pm;
+    if (day == null || day === shownPm) return;
+    shownPm = day;
+    // Berkeley Earth's rule of thumb: 22 µg/m³ of PM2.5 over 24 hours is about one cigarette
+    const cigs = day / 22;
+    $('#cig-text').innerHTML = cigs >= 0.5 ? `At the past day’s average of ${fpm(day)} µg/m³, a whole day of breathing is like smoking about <b>${nf1.format(cigs)} cigarettes</b>.` : 'At the past day’s level, a day of breathing is well under one cigarette.';
     const n = Math.min(24, Math.max(1, Math.round(cigs)));
     $('#cig-row').replaceChildren(...Array.from({ length: n }, () => document.createElement('i')));
   });
@@ -1601,7 +1867,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
       svg.insertAdjacentHTML('beforeend', dots);
       const a = ADVICE.find((x) => s.aqi <= x[0]);
       $('#alert-t').textContent = a[1];
-      $('#alert-b').textContent = `US AQI ${nf0.format(s.aqi)}${s.pm != null ? `, PM2.5 ${nf1.format(s.pm / Air.WHO)}× the WHO guideline` : ''}. ${a[2]}`;
+      $('#alert-b').textContent = `US AQI ${nf0.format(s.aqi)}, driven by ${AQ.POL[s.dom || 'pm25'].name}${s.pm24 != null ? `. PM2.5 averaged ${nf1.format(s.pm24 / Air.WHO)}× the WHO guideline over the past day` : ''}. ${a[2]}`;
     }
     const h = s.hourly;
     if (!h) { $('#fc-note').textContent = 'The forecast is unavailable right now.'; return; }
