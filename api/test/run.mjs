@@ -1,0 +1,13 @@
+import { readFileSync } from "node:fs";
+import { predictRow, correct, aqi, build } from "../src/forecast.mjs";
+const J = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
+let bad = 0; const ok = (n, c, x = "") => { console.log(c ? "ok  " : "FAIL", n, x); if (!c) bad++; };
+const p = J("parity.json"); ok("300 rows match the Python model", Math.max(...p.rows.map((r, i) => Math.abs(predictRow(r) / p.want[i] - 1))) < 1e-3);
+const w = J("window.json"), got = new Map(correct(w).map((x) => [x.ms, x.pm25])), want = J("window-want.json");
+ok("inputs are built the same way", want.length === 48 && want.every(([t, v]) => Math.abs(got.get(Date.parse(t + "Z")) / v - 1) < 1e-3));
+ok("AQI breakpoints", [[9, 50], [9.1, 51], [35.4, 100], [55.4, 150], [125.4, 200], [225.4, 300], [325.4, 500], [900, 500]].every(([a, b]) => aqi(a).aqi === b));
+const f = build(w, Date.parse("2024-01-11T03:20:00Z"));
+ok("starts at the current Dhaka hour", f.now.time === "2024-01-11T09:00:00+06:00", f.now.time);
+ok("ranges contain the estimate", [...f.hourly, ...f.daily].every((x) => x.low < x.pm25 && x.pm25 < x.high));
+const g = structuredClone(w); g.pm2_5 = g.pm2_5.map(() => null); let threw = false; try { build(g, Date.parse("2024-01-11T03:20:00Z")); } catch { threw = true; } ok("refuses missing data", threw);
+process.exit(bad ? 1 : 0);

@@ -1,0 +1,1 @@
+{ "name": "dhaka-air", "main": "src/worker.mjs", "compatibility_date": "2026-05-15", "workers_dev": false, "observability": { "enabled": true } }
