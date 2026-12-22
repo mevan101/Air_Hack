@@ -39,7 +39,7 @@ Per-site scores are in `metrics.json`. Typical sites go from 40–110 µg/m³ er
 - **It works on unseen neighbourhoods,** which is what's needed for a street-level map.
 - **It still fails at the Matuail landfill** (raw 338, model 281). Readings there point to waste burning, which neither the forecast nor maps can see. Fire detection from satellites (NASA FIRMS) or a camera is the next step.
 - **The ground truth is low-cost sensors.** They read high in humid air, so the model partly learns their quirks. Calibrating against a reference monitor (Department of Environment, US Embassy) would be better.
-- **Four weather cells borrowed** the nearest cell's weather: Open-Meteo's free daily limit ran out on the build machine. The cells are about 10 km apart. A rerun on another day fills them in.
+- **Two weather cells (north Savar and Kaliganj) borrowed** the weather of a cell 11 km away: Open-Meteo's free daily limit ran out on the build machine. A rerun on another day fills them in.
 
 ## Next
 
