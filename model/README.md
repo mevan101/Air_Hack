@@ -3,7 +3,7 @@
 Corrects the CAMS air-quality model (through Open-Meteo) using real PM2.5 measured by sensors across Dhaka. It runs on a normal CPU, with no GPU and no API keys:
 
 ```bash
-pip install lightgbm pandas numpy scikit-learn rasterio pyarrow shapely
+pip install lightgbm pandas numpy scikit-learn rasterio pyarrow shapely netCDF4
 python model/pipeline.py
 ```
 
@@ -37,12 +37,29 @@ Per-site scores are in `metrics.json`. Typical sites go from 40–110 µg/m³ er
 
 - **CAMS badly underestimates Dhaka's air,** by about 80 µg/m³ on average this winter. The model removes that bias almost entirely.
 - **It works on unseen neighbourhoods,** which is what's needed for a street-level map.
-- **It still fails at the Matuail landfill** (raw 338, model 281). Readings there point to waste burning, which neither the forecast nor maps can see. Fire detection from satellites (NASA FIRMS) or a camera is the next step.
+- **It still fails at the Matuail landfill** (raw 338, model 281). Readings there point to waste burning, which neither the forecast nor maps can see, and satellites can't either (see below).
 - **The ground truth is low-cost sensors.** They read high in humid air, so the model partly learns their quirks. Calibrating against a reference monitor (Department of Environment, US Embassy) would be better.
 - **Two weather cells (north Savar and Kaliganj) borrowed** the weather of a cell 11 km away: Open-Meteo's free daily limit ran out on the build machine. A rerun on another day fills them in.
 
+## Satellite fires: tested, and left off
+
+`fires.py` downloads every VIIRS fire detection (375 m, Suomi-NPP and NOAA-20, from NOAA's archive on AWS) over Bangladesh for Oct 2024 to Dec 2026: 120,000 fire pixels. Of the 41 fires NASA FIRMS recorded on 10 March 2025, it found 40. `python model/pipeline.py --fires` adds the fire features:
+
+- fire count and strength within 5–150 km over the last 24 and 72 hours;
+- the strength of fires upwind of the sensor;
+- hours since the last fire within 10 km.
+
+Only fires seen by each hour count, so nothing leaks in from the future. `compare_fires.py` scores them (RMSE, µg/m³):
+
+| Features | Unseen places, all year | Unseen places, Feb–Apr | Latest weeks |
+|---|---|---|---|
+| No fire (default) | 43.1 | 37.6 | **60.9** |
+| 4 key fire features | **42.9** | **37.1** | 62.1 |
+| All 15 fire features | 42.9 | 37.4 | 64.3 |
+
+They help by about 1% in the crop-burning season and hurt the latest-weeks test, so they're off by default. The reason is that CAMS already uses satellite fire data (GFAS), so regional smoke is already in the forecast. The fires it misses are too small for the satellites to see: only 5 detections in two years fell within 2 km of the Matuail landfill. About 80 of the 1,580 satellite-days have no data on AWS, mostly short Suomi-NPP outages.
+
 ## Next
 
-1. Fire detection (NASA FIRMS) for burning waste and kilns.
-2. A daily GitHub Actions run that publishes corrected readings and a Dhaka map as JSON for the site.
-3. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
+1. A daily GitHub Actions run that publishes corrected readings and a Dhaka map as JSON for the site.
+2. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.

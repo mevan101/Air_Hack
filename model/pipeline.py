@@ -222,6 +222,48 @@ def source_features(lat: float, lon: float, src: pd.DataFrame) -> dict:
     return feats
 
 
+# ── 3d. Satellite fires (VIIRS 375 m, NOAA on AWS) ──────────────────────────
+def fire_features(df: pd.DataFrame, fires: pd.DataFrame) -> pd.DataFrame:
+    """Per site-hour: fire counts and power near the sensor and upwind of it, using
+    only detections already made by that hour (no peeking at later overpasses)."""
+    fires = fires[fires["mask"] >= 8]  # nominal and high confidence
+    ft = fires["time"].dt.floor("h").to_numpy()
+    flat, flon, frp = fires["lat"].to_numpy(), fires["lon"].to_numpy(), fires["frp"].fillna(0).to_numpy()
+    out = []
+    for site, g in df.groupby("site"):
+        lat, lon = g["lat"].iloc[0], g["lon"].iloc[0]
+        kx = 111.32 * math.cos(math.radians(lat))
+        dx, dy = (flon - lon) * kx, (flat - lat) * 111.32
+        dist = np.hypot(dx, dy)
+        bearing = (np.degrees(np.arctan2(dx, dy)) + 360) % 360  # from sensor to fire, degrees from north
+        hours = pd.date_range(g["time"].min() - pd.Timedelta("4D"), g["time"].max(), freq="h")
+        f = pd.DataFrame(index=hours)
+
+        def hourly(mask, w):
+            return pd.Series(w[mask], index=ft[mask]).groupby(level=0).sum().reindex(hours, fill_value=0)
+
+        for r in (5, 15, 50, 150):
+            m = dist <= r
+            n, p = hourly(m, np.ones_like(frp)), hourly(m, frp)
+            for win in (24, 72):
+                f[f"fire_n_{r}km_{win}h"] = n.rolling(win, min_periods=1).sum()
+            f[f"fire_frp_{r}km_24h"] = p.rolling(24, min_periods=1).sum()
+        # Upwind: wind_direction is where the wind blows FROM, so a fire at that bearing sends smoke our way
+        wind = g.set_index("time")["wind_direction_10m"].reindex(hours).ffill().bfill().to_numpy()
+        hi = np.searchsorted(hours.to_numpy(), ft)
+        ok = (hi >= 0) & (hi < len(hours)) & (dist <= 100)
+        diff = np.abs(((bearing - wind[np.clip(hi, 0, len(hours) - 1)]) + 180) % 360 - 180)
+        up = ok & (diff <= 45)
+        f["fire_upwind_frp_24h"] = hourly(up, frp / np.maximum(dist, 5)).rolling(24, min_periods=1).sum()
+        f["fire_upwind_n_24h"] = hourly(up, np.ones_like(frp)).rolling(24, min_periods=1).sum()
+        near = hourly(dist <= 10, np.ones_like(frp)) > 0
+        last = pd.Series(hours.where(near.to_numpy()), index=hours).ffill()
+        f["fire_hours_since_10km"] = ((hours.to_series() - last).dt.total_seconds() / 3600).fillna(24 * 30).clip(upper=24 * 30).to_numpy()
+        f["site"] = site
+        out.append(f.rename_axis("time").reset_index())
+    return df.merge(pd.concat(out, ignore_index=True), on=["site", "time"], how="left")
+
+
 # ── 4. Features ─────────────────────────────────────────────────────────────
 def build(truth: pd.DataFrame, cams: pd.DataFrame, land: dict[int, dict]) -> pd.DataFrame:
     cams = cams.sort_values(["cell", "time"]).copy()
@@ -319,7 +361,17 @@ def main() -> None:
     land = {site: {**land_features(r.lat, r.lon), **source_features(r.lat, r.lon, src)} for site, r in sites.iterrows()}
 
     df = build(truth, cams, land).dropna(subset=["pm2_5"])
+    if "--fires" in sys.argv or "--dump" in sys.argv:
+        # Off by default: CAMS already ingests satellite fire data (GFAS), so these add
+        # ~1% in fire season and hurt the recent-weeks test. See compare_fires.py.
+        import fires as viirs
+        fire_px = viirs.fetch(truth["time"].min().date() - timedelta(days=5), truth["time"].max().date())
+        print(f"  fires: {len(fire_px)} VIIRS pixels", file=sys.stderr)
+        df = fire_features(df, fire_px)
     feats = [c for c in df.columns if c not in ("time", "pm25", "lat", "lon", "station", "site", "cell")]
+    if "--dump" in sys.argv:
+        df.to_parquet(DATA / "features.parquet")
+        return
     y = df["pm25"].to_numpy()
 
     # A. Time split: train on the earlier 80% of hours, test on the most recent 20%.

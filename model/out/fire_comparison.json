@@ -1,0 +1,17 @@
+{
+ "no fire": {
+  "spatial": 43.09,
+  "spatial_feb_apr": 37.56,
+  "time_split": 60.91
+ },
+ "small fire set": {
+  "spatial": 42.92,
+  "spatial_feb_apr": 37.05,
+  "time_split": 62.12
+ },
+ "all fire": {
+  "spatial": 42.89,
+  "spatial_feb_apr": 37.38,
+  "time_split": 64.33
+ }
+}

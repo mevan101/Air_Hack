@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T12:32:54+00:00",
+  "generated": "2026-12-22T20:52:17+00:00",
   "target": "hourly PM2.5 at the sensor, µg/m³ (low-cost AirGradient sensors via OpenAQ)",
   "sites": 40,
   "hours": 100124,
@@ -49,7 +49,7 @@
       "n": 100124,
       "rmse": 43.09,
       "mae": 22.11,
-      "bias": -3.76,
+      "bias": -3.77,
       "r2": 0.72
     },
     "by_site": {
@@ -99,8 +99,8 @@
         "model": {
           "n": 7192,
           "rmse": 33.76,
-          "mae": 21.22,
-          "bias": 5.8,
+          "mae": 21.19,
+          "bias": 5.68,
           "r2": 0.668
         }
       },
