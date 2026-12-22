@@ -1,1 +1,4 @@
 .impeccable/
+model/data/
+__pycache__/
+model/out/model.txt
