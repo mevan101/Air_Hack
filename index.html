@@ -1332,10 +1332,17 @@ const T0 = performance.now();
 const FX = (() => {
   const api = { reveal() {}, blast() {}, setScrub() {}, ok: false };
   const canvas = $('#fx');
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  // 'default' lets dual-GPU laptops stay on the integrated chip instead of waking the discrete one
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'default' });
   if (!gl) return api;
-  const small = Math.min(screen.width, screen.height) < 700 || (navigator.hardwareConcurrency || 8) <= 4;
-  const COLS = 256, ROWS = small ? 128 : 256, N = COLS * ROWS, NF = 10;
+  // Quality tiers. Fill rate (pixels × point size) is the real GPU cost, so the tiers cut both the
+  // particle count and the pixel density; frames that run slow step the density down further.
+  const cores = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8;
+  const saveData = !!(navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches;
+  const small = Math.min(screen.width, screen.height) < 700 || cores <= 4;
+  const low = saveData || mem <= 2 || cores <= 2;
+  const COLS = 256, ROWS = low ? 64 : small ? 128 : 256, N = COLS * ROWS, NF = 10;
+  let dprCap = low ? 1 : small ? 1.5 : 2;
   const F = { CLOUD: 0, AQI: 1, DUST: 2, RING: 3, CHART: 4, SENSE: 5, PREDICT: 6, ACT: 7, Y2027: 8, BANGLA: 9 };
 
   const VS = `#version 300 es
@@ -1639,16 +1646,26 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   $$('[role="tab"]').forEach((t) => t.addEventListener('click', () => { const ni = tabIndex(); if (ni !== tabTo) { tabFrom = tabTo; tabTo = ni; tabT = 0; kick(); } }));
 
   // ── loop ────────────────────────────────────────────────────
-  let raf = 0, last = performance.now(), t = 0, shipT = -18, flip = 1;
+  let raf = 0, last = performance.now(), t = 0, shipT = -18, flip = 1, lastDraw = 0, lastScroll = 0, slow = 0, seen = 0, bandVal = '';
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, dprCap);
     H = canvas.clientHeight || innerHeight; asp = innerWidth / H;
     canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1f(U.uPx, (small ? 2.1 : 1.9) * dpr);
+    gl.uniform1f(U.uPx, (low ? 2.6 : small ? 2.1 : 1.9) * dpr);
   }
   function frame(now) {
     raf = 0;
+    // When nothing is being touched or scrolled, the slow drift doesn't need 60 fps: draw at ~30.
+    const calm = now - lastScroll > 600 && now - lastPtr > 3000 && tabT >= 1 && blast[2] < 0 && Math.abs(reveal - revealT) < .005;
+    const gap = now - lastDraw;
+    if ((low || calm) && gap < 30) { raf = requestAnimationFrame(frame); return; }
+    // Frame-time watchdog: if busy frames keep arriving late, lower the pixel density (floor 0.75).
+    if (!calm && !low && gap < 200 && !document.hidden) {
+      seen++; if (gap > 26) slow++;
+      if (seen >= 60) { if (slow > 30 && dprCap > .75) { dprCap = Math.max(.75, dprCap - .5); resize(); } seen = slow = 0; }
+    }
+    lastDraw = now;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const anim = !Motion.still && !document.hidden;
     if (anim) { t += dt; shipT += dt; }
@@ -1678,7 +1695,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     }
     gl.uniform1f(U.uClearA, (phone ? .85 : .6) * heroW); gl.uniform1f(U.uShipS, phone ? .78 : 1);
     flip += ((Math.cos(shipT * .045) >= 0 ? 1 : -1) - flip) * Math.min(1, dt * 2);
-    const band = getComputedStyle(document.documentElement).getPropertyValue('--band').trim();
+    const band = bandVal || (bandVal = getComputedStyle(document.documentElement).getPropertyValue('--band').trim());
     gl.clearColor(.031, .035, .039, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1i(U.uA, fa); gl.uniform1i(U.uB, fb); gl.uniform1f(U.uMix, m);
     gl.uniform1f(U.uTime, t); gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uReveal, revealT); gl.uniform1f(U.uFlip, flip);
@@ -1696,13 +1713,14 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     const d = cv.getImageData(0, 0, 1, 1).data; return (bandCache[c] = [d[0] / 255, d[1] / 255, d[2] / 255]);
   }
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  addEventListener('scroll', kick, { passive: true });
+  addEventListener('scroll', () => { lastScroll = performance.now(); kick(); }, { passive: true });
   document.addEventListener('visibilitychange', kick);
   Motion.on(kick);
   let rt = 0;
   addEventListener('resize', () => { resize(); kick(); clearTimeout(rt); rt = setTimeout(buildAll, 250); });
   Air.on((st) => {
     if (st.pm != null) liveActive = clamp(st.pm / 110, .2, 1);
+    bandVal = '';
     buildAqi(); buildChart(); buildPredict(); buildSense(); kick();
   });
   document.fonts.ready.then(() => { buildAqi(); build2027(); buildBangla(); buildSense(); });
@@ -1710,6 +1728,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   document.documentElement.classList.add('fx');
   kick();
   api.ok = true;
+  api.quality = () => ({ particles: N, dprCap, low, small });
   api.reveal = () => { reveal = 1; kick(); };
   api.blast = (x = innerWidth * .66, y = innerHeight * .45) => { const [vx, vy] = toView(x, y); blast = [vx, vy, 0]; kick(); };
   api.setScrub = (v) => { scrub = v; kick(); };
