@@ -1,8 +1,252 @@
 [
-  {"id": 3194367, "name": "Jahangirnagar University, Savar", "kind": "AirGradient low-cost sensor"},
-  {"id": 6157905, "name": "RAJUK Uttara, Sector 18", "kind": "AirGradient low-cost sensor"},
-  {"id": 6251395, "name": "Mirpur, Shewrapara", "kind": "AirGradient low-cost sensor"},
-  {"id": 6313504, "name": "Demra, Matuail Landfill", "kind": "AirGradient low-cost sensor"},
-  {"id": 6551952, "name": "Savar, Radio Colony", "kind": "AirGradient low-cost sensor"},
-  {"id": 6234078, "name": "Kaliganj, Gazipur", "kind": "AirGradient low-cost sensor"}
+ {
+  "id": 6157905,
+  "name": "RAJUK Uttara Apartment Project, Sector - 18, Uttara",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6219691,
+  "name": "Abdullahbag, North Badda",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6219798,
+  "name": "Kalijung,Gazipur",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6234078,
+  "name": "Kaliganj | Gazipur | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6234363,
+  "name": "Gulshan Lake Park | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6236590,
+  "name": "Hazaribagh | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6240023,
+  "name": "Dhanmondi, Rd No. 7, Dhaka l Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6240773,
+  "name": "North Badda, Abdullahbag, Dhaka l Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6242079,
+  "name": "Bhodro Goli, Moghbazar, Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6242232,
+  "name": "Baridhara, Park Rd, Dhaka l Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6251395,
+  "name": "Mirpur, Shewrapara, Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6271076,
+  "name": "Baridhara Lakeside",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6313504,
+  "name": "Sensor No -01",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6314693,
+  "name": "Monitor no -5",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6322838,
+  "name": "Sensor No -03",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6322839,
+  "name": "Sensor No -04",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6528096,
+  "name": "Dept. of Public Health and Informatics, Jahangirnagar University (S2)",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551573,
+  "name": "Bashubdhara R/A, Block G | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551586,
+  "name": "Badda, Progoti Sarani | Smart Air HQ | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551588,
+  "name": "Gulshan 2, Shahabuddin Park | The Bookworm | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551665,
+  "name": "Satarkul, United City | Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551940,
+  "name": "Mirpur-Kafrul [DPHI-C2AHR Unit, JU (s4)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551941,
+  "name": "Savar-BazarRoad [DPHI-C2AHR Unit, JU (s9)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551949,
+  "name": "Adabor-Baitul Aman Housing [DPHI-C2AHR Unit, JU (s18)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551951,
+  "name": "Demra-Matuail [DPHI-C2AHR Unit, JU (s19)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551952,
+  "name": "Savar, Radio colony [DPHI-C2AHR Unit, JU (s6)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551954,
+  "name": "Uttora-Sector10 [DPHI-C2AHR Unit, JU (s8)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551955,
+  "name": "Shyamoli-Ring Road [DPHI-C2AHR Unit, JU (s15)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551969,
+  "name": "Savar-Thana stand [DPHI-C2AHR Unit, JU (s5)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551970,
+  "name": "Mohammadpur-Bosila [DPHI-C2AHR Unit, JU (s12)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551971,
+  "name": "Uttora-Sector18 [DPHI-C2AHR Unit, JU (s7)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551974,
+  "name": "Moghbazar-Siddheswari [DPHI-C2AHR Unit, JU (s16)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551975,
+  "name": "Mohammadpur-Kaderabad Housing [DPHI-C2AHR Unit, JU (s13)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551980,
+  "name": "Dhanmondi-Jigatola [DPHI-C2AHR Unit, JU (s11)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551981,
+  "name": "Savar-Islamnagar [DPHI-C2AHR Unit, JU (s20)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551982,
+  "name": "Mirpur-Tolarbag [DPHI-C2AHR Unit, JU (s3)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551983,
+  "name": "Mohammadpur-Dhaka Uddan  [DPHI-C2AHR Unit, JU (s14)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6551987,
+  "name": "French International School of Dhaka | Smart Air Bangladesh",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552033,
+  "name": "Badda-Gulshan Lake Drive Road [DPHI-C2AHR Unit, JU (s17)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552267,
+  "name": "Dhanmondi-Central Road [DPHI-C2AHR Unit, JU (s10)]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552306,
+  "name": "Obhizatrik Foundation",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552392,
+  "name": "Matuail, Muslim Nagar | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552394,
+  "name": "Matuail, Sorif Para | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552559,
+  "name": "Matuail, Kather pul | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552563,
+  "name": "Matuail, Purbo Sekhdi | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552567,
+  "name": "Matuail, Samrat Nagar | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552569,
+  "name": "Matuail, Kajlar Par | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552601,
+  "name": "Matuail, Green Model Town | Dhaka | Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 6552610,
+  "name": "Aminbazar, Satani Para | Dhaka |  Smart Air Bangladesh [EPIC]",
+  "kind": "low-cost sensor (OpenAQ)"
+ },
+ {
+  "id": 3194367,
+  "name": "Jahangirnagar University, Savar",
+  "kind": "AirGradient low-cost sensor"
+ }
 ]

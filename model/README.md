@@ -1,55 +1,48 @@
-# PM2.5 model, v1
+# PM2.5 model
 
-Corrects the CAMS air-quality model (through Open-Meteo) using real PM2.5 measured by monitors in and around Dhaka. Land cover around each monitor (ESA WorldCover, 10 m) is extra input. It runs on a normal CPU, with no GPU and no API keys:
+Corrects the CAMS air-quality model (through Open-Meteo) using real PM2.5 measured by sensors across Dhaka. It runs on a normal CPU, with no GPU and no API keys:
 
 ```bash
-pip install lightgbm pandas numpy scikit-learn rasterio pyarrow
+pip install lightgbm pandas numpy scikit-learn rasterio pyarrow shapely
 python model/pipeline.py
 ```
 
-**Data sources**
+## What goes in
 
-- **Ground truth:** six sensors from the public OpenAQ archive on AWS. They're listed in `stations.json`, and all are AirGradient low-cost sensors. 28,228 station-hours, 2024 to Dec 2026.
-- **Model input:** CAMS hourly PM2.5, PM10, dust, NO₂, CO, SO₂, O₃ and aerosol optical depth, plus rolling means.
-- **Land cover:** shares of trees, crops, built-up land, water and so on within 500 m and 2 km of each sensor.
+- **Ground truth:** 40 sensor sites from the public OpenAQ archive on AWS, 100,124 hours, 2024-10-28 to 2026-12-18. They're listed in `stations.json`; all are low-cost sensors (Smart Air, Jahangirnagar University's DPHI network, AirGradient). A sensor that was moved counts as a new site.
+- **CAMS:** hourly PM2.5, PM10, dust, NO₂, CO, SO₂, O₃ and aerosol optical depth, plus rolling means.
+- **Weather:** humidity, temperature, wind, boundary-layer height (how high smoke can mix), ventilation and 24-hour rain, from Open-Meteo historical forecasts.
+- **Land cover:** trees, crops, built-up land and water within 500 m and 2 km (ESA WorldCover, 10 m satellite map).
+- **Pollution sources:** brick fields, landfills, industrial land, generators, and major and minor road length nearby, from Overture Maps (built on OpenStreetMap).
 
-**How it's scored** (`out/metrics.json`)
+## How it's scored (`out/metrics.json`)
 
-- **Time split:** trained on the earlier 80% of hours, tested on the latest 20% (14 Oct to 18 Dec 2026).
-- **Leave one station out:** each sensor is hidden in turn. This tests whether the model can correct places it has never seen.
+- **Spatial test:** the city is cut into about 2 km squares. Whole squares are hidden in turn, so the model is scored on places it has never seen, and nearby sensors can't give the answer away.
+- **Time test:** trained on the earlier 80% of hours, tested on the latest weeks (2026-11-23 to 2026-12-18).
 
-Both are compared against raw CAMS and against a simple straight-line correction of CAMS.
+Both are compared against raw CAMS and against a straight-line correction of CAMS.
 
-## Results (RMSE in µg/m³, lower is better)
+## Results
 
-**Time split, latest two months:**
-
-| Station | Raw CAMS | Straight-line fix | Model |
+| Test | Raw CAMS | Straight-line fix | This model |
 |---|---|---|---|
-| RAJUK Uttara | 73 | 54 | **48** |
-| Savar, Radio Colony | 91 | 62 | **50** |
-| Jahangirnagar Univ., Savar | 70 | 59 | **50** |
-| Kaliganj, Gazipur | 49 | 64 | **45** |
-| Demra, Matuail Landfill | 354 | 300 | 283 (fails) |
+| Spatial, error (RMSE, µg/m³) | 74 | 57 | **43** |
+| Spatial, R² | 0.178 | 0.511 | **0.72** |
+| Time, error (RMSE) | 110 | 81 | **61** |
+| Time, average bias | -80 | -34 | **+2** |
 
-**Leave one station out:**
-
-| Station | Raw CAMS | Model |
-|---|---|---|
-| Uttara | 74 | 31 |
-| Kaliganj | 50 | 28 |
-| Jahangirnagar | 90 | 43 |
+Per-site scores are in `metrics.json`. Typical sites go from 40–110 µg/m³ error with CAMS to 20–40 with the model.
 
 ## What this shows
 
-- **CAMS badly underestimates Dhaka's PM2.5,** by 30 to 70 µg/m³ on average at ordinary sites. The model removes most of that.
-- **It fails at the Matuail landfill.** The sensor there has a median of 237 µg/m³, and 10% of hours are above 750, which points to burning waste. Neither CAMS nor land cover can see a local fire. Finding hotspots like this needs source maps (landfills, brick kilns, roads) and, later, satellite detection. That's the v2 job, and where a GPU becomes useful.
-- **Mirpur has only about 800 hours of data,** too little to judge yet.
-- **The ground truth is low-cost sensors.** They tend to read high in humid air, so the model partly learns their quirks. Reference monitors (Department of Environment, US Embassy) would be better ground truth.
+- **CAMS badly underestimates Dhaka's air,** by about 80 µg/m³ on average this winter. The model removes that bias almost entirely.
+- **It works on unseen neighbourhoods,** which is what's needed for a street-level map.
+- **It still fails at the Matuail landfill** (raw 338, model 281). Readings there point to waste burning, which neither the forecast nor maps can see. Fire detection from satellites (NASA FIRMS) or a camera is the next step.
+- **The ground truth is low-cost sensors.** They read high in humid air, so the model partly learns their quirks. Calibrating against a reference monitor (Department of Environment, US Embassy) would be better.
+- **Four weather cells borrowed** the nearest cell's weather: Open-Meteo's free daily limit ran out on the build machine. The cells are about 10 km apart. A rerun on another day fills them in.
 
 ## Next
 
-1. Add weather (humidity, wind, boundary-layer height). The weather API hit its daily limit from the build machine today.
-2. Add source maps: landfills, brick kilns, major roads, building density.
-3. Run the model daily on GitHub Actions and publish corrected readings and a Dhaka map as JSON for the site.
-4. v2, on a GPU: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
+1. Fire detection (NASA FIRMS) for burning waste and kilns.
+2. A daily GitHub Actions run that publishes corrected readings and a Dhaka map as JSON for the site.
+3. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
