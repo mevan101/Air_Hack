@@ -351,6 +351,19 @@
     .cig-row i { width: 26px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #d9dadc 78%, #c77d3a 78%); }
     .fine { margin-top: 18px; font-size: 0.8125rem; color: var(--ink-2); max-width: 52ch; }
 
+    /* Corrected forecast */
+    .cf { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+    .cf li { display: grid; grid-template-columns: 1.1fr 1.3fr 1.6fr 1.4fr; gap: 8px 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .cf-day { font-size: 1.125rem; }
+    .cf-pm { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .cf-pm small, .cf-raw { font-size: 0.8125rem; letter-spacing: 0; color: var(--ink-2); }
+    .cf-band { display: flex; align-items: center; gap: 8px; }
+    .cf-band .dot { background: var(--c); }
+    .cf-raw { font-variant-numeric: tabular-nums; }
+    .cf-raw span { display: block; }
+    .cf + .src { margin-top: 20px; }
+    @media (max-width: 720px) { .cf li { grid-template-columns: 1fr 1fr; } }
+
     /* 48 hours */
     #day { height: 400vh; position: relative; z-index: 1; border-top: 1px solid var(--line); }
     .day-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: clip; }
@@ -817,6 +830,17 @@
         <div class="ar-detail" id="ar-detail" aria-live="polite"><p class="ar-wait">Fetching twelve places…</p></div>
         <p class="ar-foot src">Each place is one model cell about 40 km wide. Dhaka, Gazipur and Narayanganj can share a cell, and no cell can tell Gulshan from Old Dhaka. That takes ground monitors. Sub-indices use the EPA’s 2024 breakpoints; WHO comparisons use 24-hour means (8-hour for ozone).</p>
       </div>
+    </div>
+  </section>
+
+  <section id="forecast" class="sec solid" aria-labelledby="fcst-h" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fcst-h">Dhaka’s next three days, corrected</h2>
+        <p>The global model used elsewhere on this page reads far too low for Dhaka. This forecast corrects it with two and a half years of readings from a ground monitor in Baridhara.</p>
+      </div>
+      <ul class="cf" id="cf-list" aria-label="Daily average PM2.5"></ul>
+      <p class="src" id="cf-src"></p>
     </div>
   </section>
 
@@ -1937,6 +1961,34 @@ document.documentElement.classList.add('ready');
 FX.reveal();
 
 Air.load();
+
+/* Corrected Dhaka forecast. The section stays hidden unless the API answers. */
+(() => {
+  const API = ''; // the API's address, also needed in the CSP connect-src
+  if (!API) return;
+  const BAND = { 'Good': 1, 'Moderate': 2, 'Unhealthy for sensitive groups': 3, 'Unhealthy': 4, 'Very unhealthy': 5, 'Hazardous': 6 };
+  const list = document.getElementById('cf-list'), n = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const get = (p) => fetch(API + p).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  Promise.all([get('/v1/dhaka'), get('/v1/about')]).then(([d, about]) => {
+    if (!d.daily.length) return;
+    const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Dhaka' });
+    list.replaceChildren(...d.daily.map((x) => {
+      const li = el('li'), pm = el('span', 'cf-pm', n.format(x.pm25) + ' '), band = el('span', 'cf-band'), dot = el('span', 'dot');
+      pm.append(el('small', '', 'µg/m³'));
+      dot.style.setProperty('--c', `var(--aqi-${BAND[x.category]})`);
+      const raw = el('span', 'cf-raw');
+      raw.append(el('span', '', `Likely ${n.format(x.low)} to ${n.format(x.high)}`), el('span', '', `Uncorrected: ${n.format(x.uncorrectedPm25)}`));
+      band.append(dot, el('span', '', x.category));
+      li.append(el('span', 'cf-day', day.format(new Date(x.date + 'T12:00:00+06:00'))), pm, band,
+        raw);
+      return li;
+    }));
+    const t = about.testedOnUnseenPeriods[0], pc = (v) => Math.round(v * 100) + '%';
+    document.getElementById('cf-src').textContent = `Daily average PM2.5, a model estimate and not a sensor reading. On ${t.days} days it had never seen, it got the category right ${pc(t.categoryRightOurs)} of the time, against ${pc(t.categoryRightUncorrected)} uncorrected. The archived monitor readings end in March 2025, so newer accuracy is unchecked. Forecast by Machine Learning Bangladesh.`;
+    document.getElementById('forecast').hidden = false;
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>
