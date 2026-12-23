@@ -59,7 +59,12 @@ Only fires seen by each hour count, so nothing leaks in from the future. `compar
 
 They help by about 1% in the crop-burning season and hurt the latest-weeks test, so they're off by default. The reason is that CAMS already uses satellite fire data (GFAS), so regional smoke is already in the forecast. The fires it misses are too small for the satellites to see: only 5 detections in two years fell within 2 km of the Matuail landfill. About 80 of the 1,580 satellite-days have no data on AWS, mostly short Suomi-NPP outages.
 
+## Live map on the site
+
+- `grid.py` builds a fixed grid of 899 points about 1 km apart over greater Dhaka, with the same land-cover and source features as training. It runs once; `grid_static.parquet` is committed.
+- `predict.py` fetches the latest CAMS forecast and weather (two Open-Meteo requests), runs `out/model.txt` on every point for now and every 3 hours up to 24 hours ahead, and writes `dhaka-pm25.json` (about 40 KB).
+- The deploy workflow runs it every three hours and ships the JSON with the site. The "Street by street" section draws it. If the run fails, the site still deploys and the section says the map is unavailable.
+
 ## Next
 
-1. A daily GitHub Actions run that publishes corrected readings and a Dhaka map as JSON for the site.
-2. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
+1. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
