@@ -67,4 +67,5 @@ They help by about 1% in the crop-burning season and hurt the latest-weeks test,
 
 ## Next
 
-1. GPU work: brick-kiln detection from Sentinel-2 imagery, and Sentinel-5P gas readings.
+1. Brick kilns: see `kilns/README.md`. The detector maps 794 kilns around Dhaka from December 2026 imagery. They don't yet improve PM2.5 accuracy, because most sensors are in the city core.
+2. Sentinel-5P gas readings (NO₂, SO₂, CO).
