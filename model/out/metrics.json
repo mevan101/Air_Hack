@@ -1,0 +1,800 @@
+{
+  "generated": "2026-12-22T20:52:17+00:00",
+  "target": "hourly PM2.5 at the sensor, µg/m³ (low-cost AirGradient sensors via OpenAQ)",
+  "sites": 40,
+  "hours": 100124,
+  "period": "2024-10-28 to 2026-12-18",
+  "time_split": {
+    "test_period": "2026-11-23 to 2026-12-18",
+    "cams_raw": {
+      "n": 20012,
+      "rmse": 109.83,
+      "mae": 81.52,
+      "bias": -80.43,
+      "r2": -0.381
+    },
+    "cams_linear_fix": {
+      "n": 20012,
+      "rmse": 80.88,
+      "mae": 48.7,
+      "bias": -33.56,
+      "r2": 0.251
+    },
+    "model": {
+      "n": 20012,
+      "rmse": 60.91,
+      "mae": 40.89,
+      "bias": 2.05,
+      "r2": 0.575
+    }
+  },
+  "spatial_cv": {
+    "folds": 5,
+    "blocks": 24,
+    "cams_raw": {
+      "n": 100124,
+      "rmse": 73.88,
+      "mae": 47.41,
+      "bias": -43.77,
+      "r2": 0.178
+    },
+    "cams_linear_fix": {
+      "n": 100124,
+      "rmse": 57.02,
+      "mae": 35.28,
+      "bias": 0.66,
+      "r2": 0.511
+    },
+    "model": {
+      "n": 100124,
+      "rmse": 43.09,
+      "mae": 22.11,
+      "bias": -3.77,
+      "r2": 0.72
+    },
+    "by_site": {
+      "Jahangirnagar University, Savar (23.888,90.265)": {
+        "hours": 9417,
+        "cams_raw": {
+          "n": 9417,
+          "rmse": 89.74,
+          "mae": 64.27,
+          "bias": -62.16,
+          "r2": -0.035
+        },
+        "model": {
+          "n": 9417,
+          "rmse": 39.02,
+          "mae": 26.64,
+          "bias": -2.58,
+          "r2": 0.804
+        }
+      },
+      "RAJUK Uttara Apartment Project, Sector - 18, Uttara (23.856,90.357)": {
+        "hours": 8946,
+        "cams_raw": {
+          "n": 8946,
+          "rmse": 74.4,
+          "mae": 49.7,
+          "bias": -46.78,
+          "r2": 0.144
+        },
+        "model": {
+          "n": 8946,
+          "rmse": 30.13,
+          "mae": 18.36,
+          "bias": -0.3,
+          "r2": 0.86
+        }
+      },
+      "Kaliganj | Gazipur | Smart Air Bangladesh (23.900,90.539)": {
+        "hours": 7192,
+        "cams_raw": {
+          "n": 7192,
+          "rmse": 50.23,
+          "mae": 33.49,
+          "bias": -28.45,
+          "r2": 0.266
+        },
+        "model": {
+          "n": 7192,
+          "rmse": 33.76,
+          "mae": 21.19,
+          "bias": 5.68,
+          "r2": 0.668
+        }
+      },
+      "Gulshan Lake Park | Dhaka | Smart Air Bangladesh (23.801,90.411)": {
+        "hours": 7181,
+        "cams_raw": {
+          "n": 7181,
+          "rmse": 49.4,
+          "mae": 33.73,
+          "bias": -29.69,
+          "r2": 0.286
+        },
+        "model": {
+          "n": 7181,
+          "rmse": 19.49,
+          "mae": 13.31,
+          "bias": 2.73,
+          "r2": 0.889
+        }
+      },
+      "Hazaribagh | Dhaka | Smart Air Bangladesh (23.740,90.374)": {
+        "hours": 7325,
+        "cams_raw": {
+          "n": 7325,
+          "rmse": 45.71,
+          "mae": 31.3,
+          "bias": -27.91,
+          "r2": 0.281
+        },
+        "model": {
+          "n": 7325,
+          "rmse": 23.11,
+          "mae": 14.25,
+          "bias": 0.23,
+          "r2": 0.816
+        }
+      },
+      "Dhanmondi, Rd No. 7, Dhaka l Smart Air Bangladesh (23.745,90.383)": {
+        "hours": 5828,
+        "cams_raw": {
+          "n": 5828,
+          "rmse": 42.19,
+          "mae": 28.67,
+          "bias": -24.75,
+          "r2": 0.338
+        },
+        "model": {
+          "n": 5828,
+          "rmse": 22.38,
+          "mae": 14.58,
+          "bias": 5.11,
+          "r2": 0.814
+        }
+      },
+      "North Badda, Abdullahbag, Dhaka l Smart Air Bangladesh (23.789,90.432)": {
+        "hours": 4006,
+        "cams_raw": {
+          "n": 4006,
+          "rmse": 73.61,
+          "mae": 45.87,
+          "bias": -44.18,
+          "r2": -0.023
+        },
+        "model": {
+          "n": 4006,
+          "rmse": 47.97,
+          "mae": 22.74,
+          "bias": -15.98,
+          "r2": 0.566
+        }
+      },
+      "North Badda, Abdullahbag, Dhaka l Smart Air Bangladesh (23.823,90.372)": {
+        "hours": 2163,
+        "cams_raw": {
+          "n": 2163,
+          "rmse": 44.54,
+          "mae": 34.17,
+          "bias": -22.91,
+          "r2": 0.063
+        },
+        "model": {
+          "n": 2163,
+          "rmse": 35.53,
+          "mae": 21.78,
+          "bias": 7.88,
+          "r2": 0.404
+        }
+      },
+      "Bhodro Goli, Moghbazar, Dhaka | Smart Air Bangladesh (23.752,90.404)": {
+        "hours": 5035,
+        "cams_raw": {
+          "n": 5035,
+          "rmse": 43.24,
+          "mae": 27.77,
+          "bias": -24.7,
+          "r2": 0.217
+        },
+        "model": {
+          "n": 5035,
+          "rmse": 27.58,
+          "mae": 14.45,
+          "bias": -12.41,
+          "r2": 0.681
+        }
+      },
+      "Baridhara, Park Rd, Dhaka l Smart Air Bangladesh (23.802,90.422)": {
+        "hours": 6665,
+        "cams_raw": {
+          "n": 6665,
+          "rmse": 46.52,
+          "mae": 33.56,
+          "bias": -30.4,
+          "r2": 0.207
+        },
+        "model": {
+          "n": 6665,
+          "rmse": 23.19,
+          "mae": 14.01,
+          "bias": -0.7,
+          "r2": 0.803
+        }
+      },
+      "Mirpur, Shewrapara, Dhaka | Smart Air Bangladesh (23.788,90.373)": {
+        "hours": 807,
+        "cams_raw": {
+          "n": 807,
+          "rmse": 56.09,
+          "mae": 34.98,
+          "bias": -29.43,
+          "r2": 0.232
+        },
+        "model": {
+          "n": 807,
+          "rmse": 31.26,
+          "mae": 22.06,
+          "bias": 17.04,
+          "r2": 0.762
+        }
+      },
+      "Baridhara Lakeside (23.806,90.416)": {
+        "hours": 5881,
+        "cams_raw": {
+          "n": 5881,
+          "rmse": 36.91,
+          "mae": 28.28,
+          "bias": -24.76,
+          "r2": 0.29
+        },
+        "model": {
+          "n": 5881,
+          "rmse": 17.01,
+          "mae": 11.48,
+          "bias": 2.06,
+          "r2": 0.849
+        }
+      },
+      "Sensor No -01 (23.716,90.475)": {
+        "hours": 878,
+        "cams_raw": {
+          "n": 878,
+          "rmse": 337.56,
+          "mae": 242.8,
+          "bias": -242.06,
+          "r2": -0.795
+        },
+        "model": {
+          "n": 878,
+          "rmse": 280.65,
+          "mae": 177.88,
+          "bias": -169.03,
+          "r2": -0.241
+        }
+      },
+      "Monitor no -5 (22.821,89.559)": {
+        "hours": 3594,
+        "cams_raw": {
+          "n": 3594,
+          "rmse": 27.31,
+          "mae": 17.77,
+          "bias": -9.82,
+          "r2": 0.71
+        },
+        "model": {
+          "n": 3594,
+          "rmse": 26.5,
+          "mae": 19.84,
+          "bias": 16.68,
+          "r2": 0.727
+        }
+      },
+      "Sensor No -03 (23.736,90.433)": {
+        "hours": 2336,
+        "cams_raw": {
+          "n": 2336,
+          "rmse": 44.67,
+          "mae": 32.08,
+          "bias": -22.63,
+          "r2": 0.182
+        },
+        "model": {
+          "n": 2336,
+          "rmse": 35.57,
+          "mae": 25.36,
+          "bias": 13.23,
+          "r2": 0.481
+        }
+      },
+      "Dept. of Public Health and Informatics, Jahangirnagar University (S2) (23.887,90.265)": {
+        "hours": 1368,
+        "cams_raw": {
+          "n": 1368,
+          "rmse": 102.5,
+          "mae": 71.31,
+          "bias": -67.46,
+          "r2": -0.284
+        },
+        "model": {
+          "n": 1368,
+          "rmse": 73.38,
+          "mae": 44.12,
+          "bias": -10.65,
+          "r2": 0.342
+        }
+      },
+      "Bashubdhara R/A, Block G | Dhaka | Smart Air Bangladesh (23.779,90.426)": {
+        "hours": 1439,
+        "cams_raw": {
+          "n": 1439,
+          "rmse": 69.3,
+          "mae": 55.45,
+          "bias": -52.39,
+          "r2": 0.029
+        },
+        "model": {
+          "n": 1439,
+          "rmse": 30.04,
+          "mae": 20.28,
+          "bias": -13.64,
+          "r2": 0.817
+        }
+      },
+      "Badda, Progoti Sarani | Smart Air HQ | Dhaka | Smart Air Bangladesh (23.779,90.423)": {
+        "hours": 1451,
+        "cams_raw": {
+          "n": 1451,
+          "rmse": 61.92,
+          "mae": 50.94,
+          "bias": -47.98,
+          "r2": 0.034
+        },
+        "model": {
+          "n": 1451,
+          "rmse": 24.27,
+          "mae": 16.5,
+          "bias": -10.26,
+          "r2": 0.851
+        }
+      },
+      "Gulshan 2, Shahabuddin Park | The Bookworm | Dhaka | Smart Air Bangladesh (23.797,90.415)": {
+        "hours": 759,
+        "cams_raw": {
+          "n": 759,
+          "rmse": 58.86,
+          "mae": 48.24,
+          "bias": -42.63,
+          "r2": -0.092
+        },
+        "model": {
+          "n": 759,
+          "rmse": 20.32,
+          "mae": 14.85,
+          "bias": 0.97,
+          "r2": 0.87
+        }
+      },
+      "Satarkul, United City | Dhaka | Smart Air Bangladesh (23.797,90.454)": {
+        "hours": 1156,
+        "cams_raw": {
+          "n": 1156,
+          "rmse": 80.1,
+          "mae": 64.46,
+          "bias": -61.94,
+          "r2": 0.016
+        },
+        "model": {
+          "n": 1156,
+          "rmse": 28.93,
+          "mae": 22.06,
+          "bias": 6.24,
+          "r2": 0.872
+        }
+      },
+      "Mirpur-Kafrul [DPHI-C2AHR Unit, JU (s4)] (23.798,90.381)": {
+        "hours": 946,
+        "cams_raw": {
+          "n": 946,
+          "rmse": 77.99,
+          "mae": 63.39,
+          "bias": -59.45,
+          "r2": -0.11
+        },
+        "model": {
+          "n": 946,
+          "rmse": 37.83,
+          "mae": 25.99,
+          "bias": -21.63,
+          "r2": 0.739
+        }
+      },
+      "Savar-BazarRoad [DPHI-C2AHR Unit, JU (s9)] (23.848,90.256)": {
+        "hours": 838,
+        "cams_raw": {
+          "n": 838,
+          "rmse": 103.42,
+          "mae": 89.35,
+          "bias": -88.77,
+          "r2": -0.498
+        },
+        "model": {
+          "n": 838,
+          "rmse": 31.32,
+          "mae": 23.52,
+          "bias": -16.08,
+          "r2": 0.863
+        }
+      },
+      "Adabor-Baitul Aman Housing [DPHI-C2AHR Unit, JU (s18)] (23.778,90.421)": {
+        "hours": 903,
+        "cams_raw": {
+          "n": 903,
+          "rmse": 87.0,
+          "mae": 70.84,
+          "bias": -68.13,
+          "r2": -0.152
+        },
+        "model": {
+          "n": 903,
+          "rmse": 41.73,
+          "mae": 29.73,
+          "bias": -26.87,
+          "r2": 0.735
+        }
+      },
+      "Demra-Matuail [DPHI-C2AHR Unit, JU (s19)] (23.697,90.476)": {
+        "hours": 863,
+        "cams_raw": {
+          "n": 863,
+          "rmse": 113.77,
+          "mae": 96.02,
+          "bias": -95.31,
+          "r2": -0.567
+        },
+        "model": {
+          "n": 863,
+          "rmse": 62.63,
+          "mae": 45.15,
+          "bias": -42.14,
+          "r2": 0.525
+        }
+      },
+      "Savar, Radio colony [DPHI-C2AHR Unit, JU (s6)] (23.862,90.261)": {
+        "hours": 983,
+        "cams_raw": {
+          "n": 983,
+          "rmse": 90.67,
+          "mae": 74.2,
+          "bias": -71.27,
+          "r2": -0.275
+        },
+        "model": {
+          "n": 983,
+          "rmse": 34.31,
+          "mae": 25.29,
+          "bias": 4.56,
+          "r2": 0.817
+        }
+      },
+      "Uttora-Sector10 [DPHI-C2AHR Unit, JU (s8)] (23.881,90.384)": {
+        "hours": 1009,
+        "cams_raw": {
+          "n": 1009,
+          "rmse": 105.84,
+          "mae": 84.13,
+          "bias": -81.04,
+          "r2": -0.392
+        },
+        "model": {
+          "n": 1009,
+          "rmse": 58.14,
+          "mae": 34.4,
+          "bias": -23.11,
+          "r2": 0.58
+        }
+      },
+      "Shyamoli-Ring Road [DPHI-C2AHR Unit, JU (s15)] (23.774,90.362)": {
+        "hours": 741,
+        "cams_raw": {
+          "n": 741,
+          "rmse": 106.92,
+          "mae": 83.44,
+          "bias": -81.2,
+          "r2": -0.631
+        },
+        "model": {
+          "n": 741,
+          "rmse": 73.55,
+          "mae": 46.32,
+          "bias": -37.95,
+          "r2": 0.228
+        }
+      },
+      "Savar-Thana stand [DPHI-C2AHR Unit, JU (s5)] (23.835,90.249)": {
+        "hours": 990,
+        "cams_raw": {
+          "n": 990,
+          "rmse": 134.76,
+          "mae": 111.75,
+          "bias": -110.08,
+          "r2": -0.714
+        },
+        "model": {
+          "n": 990,
+          "rmse": 66.47,
+          "mae": 42.08,
+          "bias": -33.25,
+          "r2": 0.583
+        }
+      },
+      "Mohammadpur-Bosila [DPHI-C2AHR Unit, JU (s12)] (23.753,90.339)": {
+        "hours": 941,
+        "cams_raw": {
+          "n": 941,
+          "rmse": 107.96,
+          "mae": 89.41,
+          "bias": -86.9,
+          "r2": -0.428
+        },
+        "model": {
+          "n": 941,
+          "rmse": 38.39,
+          "mae": 27.42,
+          "bias": -2.81,
+          "r2": 0.819
+        }
+      },
+      "Uttora-Sector18 [DPHI-C2AHR Unit, JU (s7)] (23.857,90.356)": {
+        "hours": 958,
+        "cams_raw": {
+          "n": 958,
+          "rmse": 87.18,
+          "mae": 68.61,
+          "bias": -65.24,
+          "r2": -0.002
+        },
+        "model": {
+          "n": 958,
+          "rmse": 38.11,
+          "mae": 25.51,
+          "bias": 5.85,
+          "r2": 0.808
+        }
+      },
+      "Moghbazar-Siddheswari [DPHI-C2AHR Unit, JU (s16)] (23.743,90.409)": {
+        "hours": 967,
+        "cams_raw": {
+          "n": 967,
+          "rmse": 79.51,
+          "mae": 63.93,
+          "bias": -61.51,
+          "r2": -0.037
+        },
+        "model": {
+          "n": 967,
+          "rmse": 49.19,
+          "mae": 36.95,
+          "bias": -36.36,
+          "r2": 0.603
+        }
+      },
+      "Mohammadpur-Kaderabad Housing [DPHI-C2AHR Unit, JU (s13)] (23.762,90.359)": {
+        "hours": 935,
+        "cams_raw": {
+          "n": 935,
+          "rmse": 76.14,
+          "mae": 60.74,
+          "bias": -57.41,
+          "r2": -0.052
+        },
+        "model": {
+          "n": 935,
+          "rmse": 32.28,
+          "mae": 21.75,
+          "bias": -0.02,
+          "r2": 0.811
+        }
+      },
+      "Dhanmondi-Jigatola [DPHI-C2AHR Unit, JU (s11)] (23.739,90.376)": {
+        "hours": 529,
+        "cams_raw": {
+          "n": 529,
+          "rmse": 78.13,
+          "mae": 61.52,
+          "bias": -57.69,
+          "r2": -0.039
+        },
+        "model": {
+          "n": 529,
+          "rmse": 35.19,
+          "mae": 22.49,
+          "bias": -6.73,
+          "r2": 0.789
+        }
+      },
+      "Savar-Islamnagar [DPHI-C2AHR Unit, JU (s20)] (23.887,90.262)": {
+        "hours": 770,
+        "cams_raw": {
+          "n": 770,
+          "rmse": 111.61,
+          "mae": 94.55,
+          "bias": -93.55,
+          "r2": -0.569
+        },
+        "model": {
+          "n": 770,
+          "rmse": 38.41,
+          "mae": 26.55,
+          "bias": -18.16,
+          "r2": 0.814
+        }
+      },
+      "Mirpur-Tolarbag [DPHI-C2AHR Unit, JU (s3)] (23.789,90.352)": {
+        "hours": 913,
+        "cams_raw": {
+          "n": 913,
+          "rmse": 109.07,
+          "mae": 89.15,
+          "bias": -86.37,
+          "r2": -0.377
+        },
+        "model": {
+          "n": 913,
+          "rmse": 63.73,
+          "mae": 46.4,
+          "bias": -42.32,
+          "r2": 0.53
+        }
+      },
+      "Mohammadpur-Dhaka Uddan  [DPHI-C2AHR Unit, JU (s14)] (23.764,90.346)": {
+        "hours": 942,
+        "cams_raw": {
+          "n": 942,
+          "rmse": 81.72,
+          "mae": 65.91,
+          "bias": -62.95,
+          "r2": -0.209
+        },
+        "model": {
+          "n": 942,
+          "rmse": 49.56,
+          "mae": 34.45,
+          "bias": 19.49,
+          "r2": 0.556
+        }
+      },
+      "French International School of Dhaka | Smart Air Bangladesh (23.799,90.422)": {
+        "hours": 858,
+        "cams_raw": {
+          "n": 858,
+          "rmse": 60.38,
+          "mae": 45.44,
+          "bias": -40.49,
+          "r2": 0.209
+        },
+        "model": {
+          "n": 858,
+          "rmse": 42.19,
+          "mae": 35.28,
+          "bias": 31.19,
+          "r2": 0.614
+        }
+      },
+      "Badda-Gulshan Lake Drive Road [DPHI-C2AHR Unit, JU (s17)] (23.778,90.421)": {
+        "hours": 822,
+        "cams_raw": {
+          "n": 822,
+          "rmse": 76.16,
+          "mae": 63.66,
+          "bias": -63.09,
+          "r2": -0.139
+        },
+        "model": {
+          "n": 822,
+          "rmse": 29.06,
+          "mae": 20.34,
+          "bias": -16.08,
+          "r2": 0.834
+        }
+      },
+      "Dhanmondi-Central Road [DPHI-C2AHR Unit, JU (s10)] (23.742,90.390)": {
+        "hours": 538,
+        "cams_raw": {
+          "n": 538,
+          "rmse": 77.69,
+          "mae": 63.24,
+          "bias": -62.62,
+          "r2": -0.166
+        },
+        "model": {
+          "n": 538,
+          "rmse": 38.55,
+          "mae": 26.9,
+          "bias": -20.83,
+          "r2": 0.713
+        }
+      },
+      "Matuail, Muslim Nagar | Dhaka | Smart Air Bangladesh [EPIC] (23.699,90.470)": {
+        "hours": 251,
+        "cams_raw": {
+          "n": 251,
+          "rmse": 150.09,
+          "mae": 131.56,
+          "bias": -131.56,
+          "r2": -1.822
+        },
+        "model": {
+          "n": 251,
+          "rmse": 73.86,
+          "mae": 55.18,
+          "bias": -52.44,
+          "r2": 0.317
+        }
+      }
+    }
+  },
+  "top_features": [
+    [
+      "pm2_5_mean3",
+      0.456
+    ],
+    [
+      "doy_cos",
+      0.111
+    ],
+    [
+      "pm2_5",
+      0.102
+    ],
+    [
+      "pm10_mean24",
+      0.047
+    ],
+    [
+      "doy_sin",
+      0.042
+    ],
+    [
+      "pm2_5_mean24",
+      0.023
+    ],
+    [
+      "rain24",
+      0.017
+    ],
+    [
+      "temperature_2m",
+      0.015
+    ],
+    [
+      "pm2_5_mean12",
+      0.012
+    ],
+    [
+      "pm10_mean3",
+      0.012
+    ],
+    [
+      "carbon_monoxide",
+      0.01
+    ],
+    [
+      "src_kiln_10000",
+      0.01
+    ],
+    [
+      "dist_kiln_km",
+      0.009
+    ],
+    [
+      "aerosol_optical_depth",
+      0.009
+    ],
+    [
+      "lc_crop_2000",
+      0.008
+    ]
+  ]
+}
