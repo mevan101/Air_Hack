@@ -7,7 +7,7 @@
       location.replace('https:' + location.href.slice(5));
     }
   </script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.open-meteo.com https://air-quality-api.open-meteo.com https://nominatim.openstreetmap.org; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com https://nominatim.openstreetmap.org; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
@@ -326,6 +326,37 @@
       .ar-btn { grid-template-columns: minmax(0, 1fr) auto; }
       .ar-n small { display: none; }
       .ar-pols { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* Street map */
+    .st { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--line); border-radius: var(--r-l); overflow: clip; background: var(--bg-1); }
+    .st-map { position: relative; border-right: 1px solid var(--line); min-width: 0; aspect-ratio: 31 / 29; background: var(--bg-2); touch-action: none; }
+    .st-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    .st-map canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+    .st-lbl { position: absolute; translate: -50% -50%; font-size: 0.75rem; font-weight: 550; color: #fff; text-shadow: 0 0 3px rgb(0 0 0 / .9), 0 0 8px rgb(0 0 0 / .6); pointer-events: none; white-space: nowrap; }
+    .st-pin { position: absolute; width: 14px; height: 14px; translate: -50% -50%; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .5); pointer-events: none; display: none; }
+    .st-side { padding: clamp(20px, 2.4vw, 32px); display: grid; align-content: start; gap: 22px; min-width: 0; }
+    .st-read h3 { font-size: 0.875rem; font-weight: 550; color: var(--ink-2); }
+    .st-read .st-big { color: var(--ink); display: flex; align-items: baseline; gap: 10px; margin-top: 6px; font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .st-read .st-big small { font-size: 0.875rem; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
+    .st-read .st-big .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--ink-3)); align-self: center; }
+    .st-read p { margin-top: 8px; color: var(--ink-2); font-size: 0.875rem; }
+    .st-time label { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--ink-2); }
+    .st-time label b { color: var(--ink); font-weight: 550; }
+    .st-time input { width: 100%; margin-top: 10px; accent-color: var(--ink); }
+    .st-legend .bar { height: 8px; border-radius: 8px; margin-top: 8px; }
+    .st-legend .ticks { position: relative; height: 1.2em; margin-top: 6px; font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .st-legend .ticks span { position: absolute; translate: -50% 0; }
+    .st-legend .ticks span:first-child { translate: 0 0; }
+    .st-legend .ticks span:last-child { translate: -100% 0; }
+    .st-score { border-top: 1px solid var(--line); padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .st-score dt { font-size: 0.75rem; color: var(--ink-2); }
+    .st-score dd { margin-top: 4px; font-size: 1.25rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+    .st-score dd small { font-size: 0.75rem; color: var(--ink-2); font-weight: 400; }
+    .st .ar-foot { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 16px clamp(16px, 2vw, 24px); max-width: none; }
+    .st-off { padding: clamp(20px, 2.4vw, 32px); color: var(--ink-2); grid-column: 1 / -1; }
+    @media (max-width: 860px) {
+      .st { grid-template-columns: minmax(0, 1fr); }
+      .st-map { border-right: 0; border-bottom: 1px solid var(--line); }
     }
     .air-status { color: var(--smog); font-size: 0.875rem; }
     .air-status:empty { display: none; }
@@ -702,6 +733,7 @@
     <ul id="nav-list">
       <li><a class="link" href="#air">Live air</a></li>
       <li><a class="link" href="#areas">By place</a></li>
+      <li><a class="link" href="#streets">Street map</a></li>
       <li><a class="link" href="#breath">Your breath</a></li>
       <li><a class="link" href="#day">48 hours</a></li>
       <li><a class="link" href="#build">Problems</a></li>
@@ -815,7 +847,40 @@
           <ul class="ar-list" id="ar-list" aria-label="Places, worst air first"></ul>
         </div>
         <div class="ar-detail" id="ar-detail" aria-live="polite"><p class="ar-wait">Fetching twelve places…</p></div>
-        <p class="ar-foot src">Each place is one model cell about 40 km wide. Dhaka, Gazipur and Narayanganj can share a cell, and no cell can tell Gulshan from Old Dhaka. That takes ground monitors. Sub-indices use the EPA’s 2024 breakpoints; WHO comparisons use 24-hour means (8-hour for ozone).</p>
+        <p class="ar-foot src">Each place is one model cell about 40 km wide. Dhaka, Gazipur and Narayanganj can share a cell, and no cell can tell Gulshan from Old Dhaka. The <a class="link-u" href="#streets">street map</a> below gets closer, using ground sensors. Sub-indices use the EPA’s 2024 breakpoints; WHO comparisons use 24-hour means (8-hour for ozone).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="streets" class="sec solid" aria-labelledby="streets-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="streets-h">Street by street</h2>
+        <p>The forecast model reads Dhaka’s air too clean. Ours corrects it against 40 ground sensors, then maps PM2.5 across the city one kilometre at a time.</p>
+      </div>
+      <div class="st" id="st-live" aria-busy="true">
+        <div class="st-map" id="st-map">
+          <canvas id="st-canvas" tabindex="0" role="img" aria-label="Map of PM2.5 across Dhaka. Loading."></canvas>
+          <span class="st-pin" id="st-pin" aria-hidden="true"></span>
+        </div>
+        <div class="st-side">
+          <div class="st-read" aria-live="polite">
+            <h3 id="st-where">Across the city</h3>
+            <p class="st-big" id="st-big" style="--c:var(--ink-3)"><span class="dot" aria-hidden="true"></span><span id="st-val">–</span><small>µg/m³ PM2.5</small></p>
+            <p id="st-note">Loading the latest model run…</p>
+          </div>
+          <div class="st-time">
+            <label for="st-hour"><span>Hour</span><b id="st-hourlbl">–</b></label>
+            <input type="range" id="st-hour" min="0" max="0" value="0" step="1" disabled>
+          </div>
+          <div class="st-legend" aria-hidden="true">
+            <span class="label">PM2.5, µg/m³</span>
+            <div class="bar" id="st-bar"></div>
+            <div class="ticks" id="st-ticks"></div>
+          </div>
+          <dl class="st-score" id="st-score"></dl>
+        </div>
+        <p class="ar-foot src" id="st-foot">Point at the map, or focus it and use the arrow keys, to read one square. Values are what a low-cost sensor would read; these run high in humid air, so treat them as a guide rather than a reference measurement. The model is a LightGBM correction of CAMS using weather, land cover (ESA WorldCover) and mapped sources such as brick fields and main roads (Overture Maps). Ground truth: sensors shared through <a class="link-u" href="https://openaq.org" rel="noopener">OpenAQ</a>. Code and scores: <a class="link-u" href="https://github.com/mevan101/Air_Hack/tree/main/model" rel="noopener">model/</a>. Updated every three hours.</p>
       </div>
     </div>
   </section>
@@ -970,6 +1035,7 @@
       <ul>
         <li><a class="link" href="#air">Live air</a></li>
         <li><a class="link" href="#areas">By place</a></li>
+        <li><a class="link" href="#streets">Street map</a></li>
         <li><a class="link" href="#breath">Your breath</a></li>
         <li><a class="link" href="#day">48 hours</a></li>
         <li><a class="link" href="#build">Problems</a></li>
@@ -1325,6 +1391,136 @@ const Air = (() => {
   io.observe(root);
 })();
 
+/* Street map: model-corrected PM2.5 on a ~1 km grid, from data/dhaka-pm25.json (rebuilt every 3 hours) */
+(() => {
+  const root = $('#st-live'); if (!root) return;
+  const cv = $('#st-canvas'), map = $('#st-map'), pin = $('#st-pin'), slider = $('#st-hour');
+  const PLACES = [['Uttara', 23.874, 90.398], ['Tongi', 23.905, 90.405], ['Mirpur', 23.806, 90.366], ['Gulshan', 23.792, 90.415],
+    ['Badda', 23.78, 90.432], ['Mohammadpur', 23.762, 90.358], ['Dhanmondi', 23.746, 90.376], ['Motijheel', 23.733, 90.418],
+    ['Old Dhaka', 23.711, 90.404], ['Keraniganj', 23.69, 90.35], ['Demra', 23.714, 90.48], ['Savar', 23.858, 90.268], ['Aminbazar', 23.796, 90.31]];
+  // Colour ramp: band colours from the page's own scale, placed on PM2.5 values (µg/m³)
+  const STOPS = [[0, '--aqi-1'], [35, '--aqi-2'], [55, '--aqi-3'], [125, '--aqi-4'], [225, '--aqi-5'], [325, '--aqi-6'], [500, null]];
+  const TOP = 500;
+  let D = null, f = 0, cur = null, ramp = null;
+  const tz = 'Asia/Dhaka';
+  const timeFmt = (iso, opts) => { try { return new Intl.DateTimeFormat(lang, { timeZone: tz, ...opts }).format(new Date(iso)); } catch (e) { return iso.slice(11, 16); } };
+
+  function hex(c) { const v = parseInt(c.trim().slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; }
+  function buildRamp() {
+    const cs = getComputedStyle(document.documentElement);
+    const pts = STOPS.map(([v, k]) => [v, k ? hex(cs.getPropertyValue(k)) : null]);
+    const last = pts[pts.length - 2][1]; pts[pts.length - 1][1] = last.map((x) => Math.round(x * 0.55));
+    ramp = new Uint8ClampedArray((TOP + 1) * 3);
+    for (let v = 0; v <= TOP; v++) {
+      const j = pts.findIndex((p) => p[0] >= v), b = pts[Math.max(j, 1)], a = pts[Math.max(j, 1) - 1];
+      const t = (v - a[0]) / (b[0] - a[0] || 1);
+      for (let c = 0; c < 3; c++) ramp[v * 3 + c] = a[1][c] + (b[1][c] - a[1][c]) * t;
+    }
+    $('#st-bar').style.background = 'linear-gradient(90deg,' + pts.map(([v, c]) => `rgb(${c}) ${(v / TOP * 100).toFixed(1)}%`).join(',') + ')';
+    $('#st-ticks').innerHTML = [0, 55, 125, 225, 325, '500+'].map((v) => `<span style="left:${(parseFloat(v) / TOP * 100).toFixed(1)}%">${v}</span>`).join('');
+  }
+  const G = () => D.grid;
+  const at = (r, c) => D.frames[f].pm25[r * G().cols + c];
+  const xy = (lat, lon) => [(lon - G().lon0) / (G().step * (G().cols - 1)), 1 - (lat - G().lat0) / (G().step * (G().rows - 1))];
+
+  function draw() {
+    const { rows, cols } = G();
+    const w = map.clientWidth, h = map.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const g = cv.getContext('2d');
+    // Paint the grid at 1 px per square, then let the browser smooth it up to size
+    const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+    const o = off.getContext('2d'), img = o.createImageData(cols, rows);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const v = Math.min(TOP, Math.max(0, at(r, c))), i = ((rows - 1 - r) * cols + c) * 4;
+      img.data[i] = ramp[v * 3]; img.data[i + 1] = ramp[v * 3 + 1]; img.data[i + 2] = ramp[v * 3 + 2]; img.data[i + 3] = 255;
+    }
+    o.putImageData(img, 0, 0);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    // Pixel centres sit on grid points, so stretch by half a square past each edge
+    g.drawImage(off, -0.5 * cv.width / (cols - 1), -0.5 * cv.height / (rows - 1), cv.width * cols / (cols - 1), cv.height * rows / (rows - 1));
+  }
+  function labels() {
+    map.querySelectorAll('.st-lbl').forEach((el) => el.remove());
+    PLACES.forEach(([n, la, lo]) => {
+      const [x, y] = xy(la, lo); if (x < 0.04 || x > 0.96 || y < 0.04 || y > 0.96) return;
+      const s = document.createElement('span'); s.className = 'st-lbl'; s.textContent = n;
+      s.style.left = (x * 100) + '%'; s.style.top = (y * 100) + '%'; s.setAttribute('aria-hidden', 'true'); map.appendChild(s);
+    });
+  }
+  function nearest(r, c) {
+    let best = null, bd = 1e9;
+    PLACES.forEach(([n, la, lo]) => { const d = Math.hypot((la - (G().lat0 + r * G().step)), (lo - (G().lon0 + c * G().step)) * 0.92); if (d < bd) { bd = d; best = n; } });
+    return bd < 0.03 ? 'Near ' + best : (bd < 0.06 ? 'Towards ' + best : 'Outskirts');
+  }
+  function stats() {
+    const a = D.frames[f].pm25.filter((_, i) => D.water[i] <= 0.4).slice().sort((x, y) => x - y);
+    return { med: a[a.length >> 1], lo: a[Math.floor(a.length * .05)], hi: a[Math.floor(a.length * .95)] };
+  }
+  function read() {
+    const st = stats(), cams = Object.values(D.frames[f].cams), raw = cams.reduce((x, y) => x + y, 0) / cams.length;
+    let v, where, note;
+    if (cur) {
+      v = at(cur[0], cur[1]); where = nearest(cur[0], cur[1]);
+      note = `${Air.pmBand(v).name}. About ${nf0.format(v / Air.WHO)}× the WHO 24-hour guideline. Dhaka median this hour: ${nf0.format(st.med)}.`;
+      const [x, y] = xy(G().lat0 + cur[0] * G().step, G().lon0 + cur[1] * G().step);
+      pin.style.display = 'block'; pin.style.left = (x * 100) + '%'; pin.style.top = (y * 100) + '%';
+    } else {
+      v = st.med; where = 'Across the city, median';
+      note = `${Air.pmBand(v).name}. Most squares fall between ${nf0.format(st.lo)} and ${nf0.format(st.hi)}. The raw forecast says ${nf0.format(raw)}.`;
+      pin.style.display = 'none';
+    }
+    if (!D.weather) note += ' Weather data was missing for this run, so it leans on the raw forecast more than usual.';
+    $('#st-where').textContent = where; $('#st-val').textContent = nf0.format(v); $('#st-note').textContent = note;
+    $('#st-big').style.setProperty('--c', Air.pmBand(v).c);
+    cv.setAttribute('aria-label', `Map of model-corrected PM2.5 across Dhaka at ${timeFmt(D.frames[f].time, { hour: 'numeric', minute: '2-digit' })}. Median ${nf0.format(st.med)} µg/m³, most squares ${nf0.format(st.lo)} to ${nf0.format(st.hi)}.`);
+  }
+  function hourLabel() {
+    const t = D.frames[f].time, day = timeFmt(t, { weekday: 'short' }), hm = timeFmt(t, { hour: 'numeric', minute: '2-digit' });
+    const today = timeFmt(new Date().toISOString(), { weekday: 'short' });
+    $('#st-hourlbl').textContent = (f === 0 ? 'Now · ' : '') + (day === today ? '' : day + ' ') + hm + (f === 0 ? '' : ', forecast');
+  }
+  function paint() { draw(); read(); hourLabel(); }
+  function pick(ev) {
+    const b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width, y = (ev.clientY - b.top) / b.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    cur = [Math.round((1 - y) * (G().rows - 1)), Math.round(x * (G().cols - 1))]; read();
+  }
+  async function load() {
+    try {
+      const r = await fetch('data/dhaka-pm25.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+      D = await r.json(); if (!D.frames || !D.frames.length) throw new Error('empty');
+    } catch (e) {
+      root.innerHTML = '<p class="st-off">The street map is rebuilt every three hours and isn’t available right now. The city-wide reading above still works.</p>';
+      root.removeAttribute('aria-busy'); return;
+    }
+    root.removeAttribute('aria-busy');
+    buildRamp(); labels();
+    slider.max = D.frames.length - 1; slider.disabled = false;
+    const sc = D.scores;
+    const age = (Date.now() - Date.parse(D.generated)) / 36e5;
+    $('#st-score').innerHTML = `<div><dt>Typical error, raw forecast</dt><dd>${nf0.format(sc.cams_rmse)} <small>µg/m³</small></dd></div>`
+      + `<div><dt>Typical error, corrected</dt><dd>${nf0.format(sc.model_rmse)} <small>µg/m³</small></dd></div>`
+      + `<div style="grid-column:1/-1"><dt>Tested on ${sc.sites} sensor sites it never saw, ${nf0.format(sc.hours)} hours. Model run ${timeFmt(D.generated, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}${age > 9 ? ', older than usual' : ''}.</dt></div>`;
+    paint();
+  }
+  slider.addEventListener('input', () => { f = +slider.value; paint(); });
+  cv.addEventListener('pointermove', (e) => { if (D && e.pointerType === 'mouse') pick(e); });
+  cv.addEventListener('pointerdown', (e) => { if (D) pick(e); });
+  cv.addEventListener('pointerleave', (e) => { if (D && e.pointerType === 'mouse') { cur = null; read(); } });
+  cv.addEventListener('keydown', (e) => {
+    if (!D) return;
+    const d = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (e.key === 'Escape') { cur = null; read(); return; }
+    if (!d) return; e.preventDefault();
+    cur = cur || [G().rows >> 1, G().cols >> 1];
+    cur = [Math.min(G().rows - 1, Math.max(0, cur[0] + d[0])), Math.min(G().cols - 1, Math.max(0, cur[1] + d[1]))]; read();
+  });
+  let rz = 0; addEventListener('resize', () => { if (D) { cancelAnimationFrame(rz); rz = requestAnimationFrame(draw); } });
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+  io.observe(root);
+})();
+
 /* FX: particle renderer
    One WebGL2 point cloud. Every visual is a "formation" (target positions in a float texture);
    scroll morphs the same particles from one formation to the next. No per-particle CPU work. */
@@ -1639,7 +1835,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
   const toView = (x, y) => [(x / innerWidth * 2 - 1) * asp, 1 - y / H * 2];
   addEventListener('pointermove', (e) => { mouse = toView(e.clientX, e.clientY); lastPtr = performance.now(); kick(); }, { passive: true });
   addEventListener('click', (e) => {
-    if (e.target.closest('a,button,input,dialog,[role="tab"],.grid,.areas,.tabs,.nav,.livebar,footer,.alert,.counters')) return;
+    if (e.target.closest('a,button,input,dialog,[role="tab"],.grid,.areas,.st,.tabs,.nav,.livebar,footer,.alert,.counters')) return;
     const [x, y] = toView(e.clientX, e.clientY); blast = [x, y, 0]; kick();
   });
   let tabFrom = 0, tabTo = 0, tabT = 1;

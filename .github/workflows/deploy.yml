@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 */3 * * *"  # rebuild the street map every three hours
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,20 @@ jobs:
           mkdir _site
           cp index.html og.png favicon.svg CNAME .nojekyll _site/
           cp -r assets _site/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: model/requirements-live.txt
+
+      # If the forecast services are down, the site still deploys; the map says it's unavailable
+      - name: Build the street map
+        continue-on-error: true
+        run: |
+          pip install -r model/requirements-live.txt
+          python model/predict.py _site/data/dhaka-pm25.json
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
