@@ -1,0 +1,48 @@
+{
+ "detector": {
+  "model": "yolo11n",
+  "imgsz": 160,
+  "epochs": 12,
+  "device": "cpu (4 cores, ~45 min)",
+  "train_chips": 11639,
+  "test_bangladesh_region": {
+   "mAP50_all": 0.353,
+   "precision": 0.671,
+   "recall": 0.399,
+   "by_class_mAP50": {
+    "Zigzag": 0.698,
+    "FCBK": 0.362,
+    "CFCBK": 0.0
+   },
+   "zigzag_recall": 0.798
+  }
+ },
+ "dhaka_dec_2026": {
+  "area_lonlat": [
+   90.05,
+   23.45,
+   90.85,
+   24.15
+  ],
+  "scenes": 5,
+  "detected": 794,
+  "reference_kilns_2023_24": 766,
+  "reference_found_within_100m": 0.646,
+  "reference_found_test_split": 0.75,
+  "detections_matching_reference": 0.553,
+  "note": "About half of a 16-detection sample of unmatched hits looked like real kilns absent from the 2023-24 list; the rest were mostly white factory roofs."
+ },
+ "pm25_model_effect": {
+  "rmse_spatial": {
+   "osm_kilns_only": 43.09,
+   "plus_kiln_map": 43.23,
+   "plus_upwind_kilns_hourly": 43.11
+  },
+  "rmse_time_split": {
+   "osm_kilns_only": 60.91,
+   "plus_kiln_map": 60.47,
+   "plus_upwind_kilns_hourly": 60.08
+  },
+  "decision": "not added: gains under 1.5%"
+ }
+}
