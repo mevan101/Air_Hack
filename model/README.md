@@ -27,7 +27,7 @@ Both are compared against raw CAMS and against a straight-line correction of CAM
 | Test | Raw CAMS | Straight-line fix | This model |
 |---|---|---|---|
 | Spatial, error (RMSE, µg/m³) | 74 | 57 | **43** |
-| Spatial, R² | 0.178 | 0.511 | **0.72** |
+| Spatial, R² | 0.178 | 0.511 | **0.724** |
 | Time, error (RMSE) | 110 | 81 | **61** |
 | Time, average bias | -80 | -34 | **+2** |
 
@@ -38,8 +38,26 @@ Per-site scores are in `metrics.json`. Typical sites go from 40–110 µg/m³ er
 - **CAMS badly underestimates Dhaka's air,** by about 80 µg/m³ on average this winter. The model removes that bias almost entirely.
 - **It works on unseen neighbourhoods,** which is what's needed for a street-level map.
 - **It still fails at the Matuail landfill** (raw 338, model 281). Readings there point to waste burning, which neither the forecast nor maps can see, and satellites can't either (see below).
-- **The ground truth is low-cost sensors.** They read high in humid air, so the model partly learns their quirks. Calibrating against a reference monitor (Department of Environment, US Embassy) would be better.
+- **The ground truth is low-cost sensors (AirGradient).** Over two years they read 1.5–2× CAMS, and the gap hardly changes with humidity (1.5–1.8× from dry to saturated air), so it isn't simply damp air inflating them. CAMS is the one reading low, most of all in winter. They still haven't been checked against a reference monitor (Department of Environment, US Embassy); that comparison is the most useful next step.
 - **Two weather cells (north Savar and Kaliganj) borrowed** the weather of a cell 11 km away: Open-Meteo's free daily limit ran out on the build machine. A rerun on another day fills them in.
+
+## What else was tried (December 2026)
+
+Each idea was scored on both tests, with the same blocks and split as above.
+
+| Change | Spatial RMSE | Time RMSE | Kept? |
+|---|---|---|---|
+| Previous model (LightGBM on log PM2.5) | 43.09 | 60.91 | |
+| **Gamma objective (predicts the mean, not the median)** | **42.85** | **60.87** | **yes** |
+| Square-root target | 43.18 | 59.18 | no: worse on unseen places |
+| Raw target | 43.77 | 60.35 | no |
+| Extra weather features (72-hour CAMS mean, overnight mixing height, PM2.5/PM10 ratio, wind persistence, daily temperature range) | 42.83 | 60.51 | no: within noise |
+| Slower, deeper or more regularised trees; 3-seed averages | 42.89–42.94 | 60.6–61.4 | no |
+| Greenery: Sentinel-2 NDVI within 250 m, 1 km and 3 km | 43.04 | — | no |
+| Kiln counts and hourly upwind kilns (`kilns/`) | 43.1–43.5 | 60.1–60.9 | no |
+| Correcting each place by nearby sensors' long-run error (3, 5, 8 km) | 42.8–43.1 | — | no |
+
+**Conclusion:** with 40 sensors, extra features have stopped paying. What's left is mostly each sensor's own offset (about ±20%), and it isn't shared by nearby sensors, so it looks like placement and the instrument rather than the neighbourhood. The way forward is better ground truth: a reference-monitor comparison, and more sensors outside the city core (near the kiln belts, the landfills and the river ports).
 
 ## Satellite fires: tested, and left off
 
@@ -68,4 +86,5 @@ They help by about 1% in the crop-burning season and hurt the latest-weeks test,
 ## Next
 
 1. Brick kilns: see `kilns/README.md`. The detector maps 794 kilns around Dhaka from December 2026 imagery. They don't yet improve PM2.5 accuracy, because most sensors are in the city core.
-2. Sentinel-5P gas readings (NO₂, SO₂, CO).
+2. A reference check: compare the sensors with the US Embassy or Department of Environment monitors, which needs a WAQI or OpenAQ API key.
+3. Sentinel-5P gas readings (NO₂, SO₂, CO).
