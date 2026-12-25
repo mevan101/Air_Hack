@@ -26,6 +26,8 @@ It is about one city's air, and that air is measurable right now. The site can s
 - Static site on GitHub Pages at airhackathon.com. Single `index.html`, no build step.
 - Live data: Open-Meteo air-quality (Copernicus CAMS model) and weather APIs, no key. Modelled, not street-sensor data.
 - Primary action: follow Cedar Initiative at https://cedar-initiative.org. No registration, form or community link exists yet.
+- Partner call (added 2026-12-25): the "Back the first Air Hackathon" section asks organisations to host, fund, mentor and judge, or share data and compute. Its contact is also cedar-initiative.org; no partner email, tiers or prices exist, and the page says terms are agreed one by one.
+- Starter kit (added 2026-12-25): the page shows what already exists in `model/`, namely the street-level PM2.5 model, the kiln map and the open data sources, as what teams start from. Keep its figures in step with `model/out/metrics.json` and `model/out/kilns_metrics.json`.
 - **Undecided:** dates, venue, format, prizes, judging, team size, eligibility, partners. The page must say these are not set rather than invent them.
 
 ## Brand Commitments

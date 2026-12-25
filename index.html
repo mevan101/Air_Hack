@@ -342,7 +342,7 @@
     .st-read p { margin-top: 8px; color: var(--ink-2); font-size: 0.875rem; }
     .st-time label { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--ink-2); }
     .st-time label b { color: var(--ink); font-weight: 550; }
-    .st-time input { width: 100%; margin-top: 10px; accent-color: var(--ink); }
+    .st-time input { width: 100%; min-height: 28px; margin-top: 6px; accent-color: var(--ink); }
     .st-legend .bar { height: 8px; border-radius: 8px; margin-top: 8px; }
     .st-legend .ticks { position: relative; height: 1.2em; margin-top: 6px; font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
     .st-legend .ticks span { position: absolute; translate: -50% 0; }
@@ -493,6 +493,37 @@
     .foot-src { display: grid; align-content: start; gap: 10px; font-size: 0.8125rem; color: var(--ink-2); }
     .foot-src a { color: var(--ink); }
 
+    /* Starter kit + partners */
+    .kit, .partner { list-style: none; padding: 0; margin: 0; }
+    .kit-c { grid-column: span 4; display: grid; align-content: start; gap: 12px; }
+    .kit-c:last-child { border-right: 0; }
+    .kit .g { border-bottom: 0; }
+    .kit-n { display: flex; align-items: baseline; gap: 8px; font-size: clamp(3rem, 2rem + 3vw, 4.5rem); font-weight: 620; line-height: 1; letter-spacing: -0.04em; font-stretch: 104%; margin-bottom: 8px; }
+    .kit-n small { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+    .kit h3, .partner h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .kit p:not(.kit-n), .partner p { color: var(--ink-2); font-size: 0.9375rem; }
+    .kit .link-u { justify-self: start; margin-top: 4px; font-size: 0.9375rem; min-height: 24px; }
+    .partner .g { grid-column: span 3; display: grid; align-content: start; gap: 10px; }
+    .partner .g:nth-child(4) { border-right: 0; }
+    .partner .partner-cta { grid-column: span 12; border-right: 0; border-bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+    .partner-cta p { max-width: 60ch; }
+    @media (max-width: 1000px) {
+      .kit-c { grid-column: span 12; border-right: 0; border-bottom: 1px solid var(--line) !important; }
+      .kit-c:last-child { border-bottom: 0 !important; }
+      .partner .g { grid-column: span 6; }
+      .partner .g:nth-child(2n) { border-right: 0; }
+      .partner .g:nth-child(3) { border-right: 1px solid var(--line); }
+    }
+    @media (max-width: 560px) { .partner .g { grid-column: span 12; border-right: 0 !important; } }
+    /* Cells rise in once as they enter the screen */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal { opacity: 0; translate: 0 14px; transition: opacity 600ms var(--ease-out), translate 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+      .js .reveal.is-in, html.still .reveal { opacity: 1; translate: 0 0; }
+      .js .steps::after { transform-origin: left; scale: 0 1; transition: scale 1.2s var(--ease-out) 250ms; }
+      .js .steps.is-in::after, html.still .steps::after { scale: 1 1; }
+      @media (max-width: 720px) { .js .steps::after { transform-origin: top; scale: 1 0; } }
+    }
+
     /* Toast */
     .toast { position: fixed; left: 50%; bottom: 20px; z-index: 80; translate: -50% 12px; opacity: 0; visibility: hidden; padding: 10px 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 500; pointer-events: none; max-width: calc(100% - 32px); transition: translate 300ms var(--ease-out), opacity 200ms ease, visibility 0s 300ms; }
     .toast.show { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; }
@@ -554,6 +585,12 @@
       .tablist { grid-template-columns: minmax(0, 1fr); }
       .tab { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
       .tab:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 360px) {
+      .brand .yr { display: none; }
+      .nav-end { gap: 8px; }
+      .nav-cta { padding-inline: 14px; }
+      .cta-long { display: none; }
     }
   </style>
 </head>
@@ -737,13 +774,15 @@
       <li><a class="link" href="#breath">Your breath</a></li>
       <li><a class="link" href="#day">48 hours</a></li>
       <li><a class="link" href="#build">Problems</a></li>
+      <li><a class="link" href="#kit">Starter kit</a></li>
+      <li><a class="link" href="#partner">Partner</a></li>
       <li><a class="link" href="#plan">Plan</a></li>
     </ul>
     <div class="nav-end">
       <button class="icon-btn nav-menu" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Sections">
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h12"/><path class="l2" d="M3 12h12"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm nav-cta" href="https://cedar-initiative.org" rel="noopener">Follow Cedar</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://cedar-initiative.org" rel="noopener" aria-label="Follow Cedar Initiative">Follow<span class="cta-long"> Cedar</span></a>
     </div>
   </div>
 </nav>
@@ -753,7 +792,7 @@
 
   <div class="hero-body wrap">
     <h1 id="hero-h1">Hack the air Dhaka breathes.</h1>
-    <p class="lede rise" style="--d:640ms"><strong>Air Hackathon 2027</strong> is an open-innovation challenge on air quality, run by Cedar Initiative. It’s for anyone who wants to build something against Dhaka’s smog.</p>
+    <p class="lede rise" style="--d:640ms"><strong>Air Hackathon 2027</strong> is an open-innovation challenge on air quality, run by Cedar Initiative. It brings students, developers, designers and scientists together to build tools that measure, forecast and cut Dhaka’s air pollution.</p>
     <div class="cta-row rise" style="--d:740ms">
       <a class="btn btn-primary" href="https://cedar-initiative.org" rel="noopener">Follow Cedar Initiative
         <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -827,7 +866,7 @@
           <div class="reading"><dt>Humidity</dt><dd><span data-hum>…</span> <small>%</small></dd></div>
         </dl>
         <div class="g g-foot">
-          <p class="src">Model hour <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>. Each “index” is that pollutant’s own US AQI; the headline is the highest of them. The model works in cells about 40 km wide, so it can’t see the difference between one street and the next.</p>
+          <p class="src">Model hour <time data-updated>…</time>. Modelled by Copernicus CAMS via <a class="link-u" href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a>. Each “index” is that pollutant’s own US AQI; the headline is the highest of them. The model works in cells about 40 km wide, so it can’t see the difference between one street and the next. Dhaka’s ground sensors usually read 1.5 to 2 times higher than it does; the <a class="link-u" href="#streets">street map</a> is corrected to match them.</p>
           <p class="air-status" data-status role="status"></p>
           <button class="btn btn-ghost btn-sm" type="button" id="locate">Use my location</button>
         </div>
@@ -880,7 +919,7 @@
           </div>
           <dl class="st-score" id="st-score"></dl>
         </div>
-        <p class="ar-foot src" id="st-foot">Point at the map, or focus it and use the arrow keys, to read one square. Values are what a low-cost sensor would read; these run high in humid air, so treat them as a guide rather than a reference measurement. The model is a LightGBM correction of CAMS using weather, land cover (ESA WorldCover) and mapped sources such as brick fields and main roads (Overture Maps). Ground truth: sensors shared through <a class="link-u" href="https://openaq.org" rel="noopener">OpenAQ</a>. Code and scores: <a class="link-u" href="https://github.com/mevan101/Air_Hack/tree/main/model" rel="noopener">model/</a>. Updated every three hours.</p>
+        <p class="ar-foot src" id="st-foot">Point at the map, or focus it and use the arrow keys, to read one square. Values are on the scale of the low-cost sensors the model learns from. Over two winters they read about twice the forecast, and the gap barely changes with humidity, so it isn’t just damp air inflating them. We haven’t yet checked them against a reference-grade monitor, so treat the map as a guide rather than a certified measurement. The model is a LightGBM correction of CAMS using weather, land cover (ESA WorldCover) and mapped sources such as brick fields and main roads (Overture Maps). Ground truth: sensors shared through <a class="link-u" href="https://openaq.org" rel="noopener">OpenAQ</a>. Code and scores: <a class="link-u" href="https://github.com/mevan101/Air_Hack/tree/main/model" rel="noopener">model/</a>. Updated every three hours.</p>
       </div>
     </div>
   </section>
@@ -994,11 +1033,60 @@
             </div>
           </div>
           <div class="panel-body">
-            <p>Brick kilns, traffic, construction dust and burning waste are among the biggest sources of Dhaka’s PM2.5. Tools that show where the pollution comes from give residents and reporters something to point at.</p>
+            <p>Brick kilns, traffic, construction dust and burning waste are among the biggest sources of Dhaka’s PM2.5. Tools that show where the pollution comes from give residents and reporters something to point at. One start: we’ve mapped <a class="link-u" href="#kit">794 kilns around Dhaka</a> from satellite images.</p>
             <ul class="sources" aria-label="Open data to start with"><li>Sentinel-2 imagery</li><li>OpenStreetMap</li><li>OpenAQ</li></ul>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="kit" class="sec solid" aria-labelledby="kit-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="kit-h">What teams start with</h2>
+        <p>We’ve already built first versions of the tools above, in the open. At the hackathon, teams can improve them, take them in new directions, or start from scratch.</p>
+      </div>
+      <ul class="grid kit" role="list">
+        <li class="g kit-c reveal">
+          <p class="kit-n"><span class="tnum" data-count="43">43</span><small>µg/m³</small></p>
+          <h3>A street-level PM2.5 model</h3>
+          <p>Its typical error at sensor sites it never saw in training, against 74&nbsp;µg/m³ for the raw forecast. It draws the street map above. Beat it.</p>
+          <a class="link-u" href="https://github.com/mevan101/Air_Hack/tree/main/model" rel="noopener">Model code and scores</a>
+        </li>
+        <li class="g kit-c reveal" style="--i:1">
+          <p class="kit-n"><span class="tnum" data-count="794">794</span><small>kilns</small></p>
+          <h3>A map of Dhaka’s brick kilns</h3>
+          <p>Found by a detector in December 2026 satellite images. It catches 8 in 10 zigzag kilns, the most common kind, and misses most of the rarer kinds.</p>
+          <a class="link-u" href="https://github.com/mevan101/Air_Hack/tree/main/model/kilns" rel="noopener">Kiln detector and map</a>
+        </li>
+        <li class="g kit-c reveal" style="--i:2">
+          <p class="kit-n"><span>0</span><small>API keys needed</small></p>
+          <h3>Open data, ready to use</h3>
+          <p>Hourly air and weather forecasts, two years of ground-sensor readings, land-cover maps and satellite images. Everything on this page comes from these sources.</p>
+          <ul class="sources" aria-label="Data sources"><li>Open-Meteo</li><li>OpenAQ</li><li>Sentinel-2</li><li>ESA WorldCover</li><li>Overture Maps</li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="partner" class="sec solid" aria-labelledby="partner-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="partner-h">Back the first Air Hackathon</h2>
+        <p>Cedar Initiative is looking for partners now, while the challenges and format are still being shaped. Partners who join early help decide what teams work on.</p>
+      </div>
+      <ul class="grid partner" role="list">
+        <li class="g reveal"><h3>Host</h3><p>A space in Dhaka where teams can build together, with power and good internet.</p></li>
+        <li class="g reveal" style="--i:1"><h3>Fund</h3><p>Prizes, travel for teams from outside Dhaka, and sensors that teams can put on real streets.</p></li>
+        <li class="g reveal" style="--i:2"><h3>Mentor and judge</h3><p>People who know air quality, public health, data science, hardware or city policy.</p></li>
+        <li class="g reveal" style="--i:3"><h3>Share data or compute</h3><p>Monitoring data, satellite imagery, or cloud GPUs to train models on.</p></li>
+        <li class="g partner-cta">
+          <p>Partner terms are agreed one by one; there are no fixed packages yet. Tell Cedar Initiative what you could offer.</p>
+          <a class="btn btn-primary" href="https://cedar-initiative.org" rel="noopener">Talk to Cedar Initiative
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -1010,7 +1098,7 @@
       </div>
       <div class="fx-2027" aria-hidden="true"><span>2027</span></div>
       <ol class="steps">
-        <li class="step is-now" aria-current="step"><h3>Planning</h3><p>Cedar Initiative is still planning the event. If your organisation could host, mentor, fund or share data, <a class="link-u" href="https://cedar-initiative.org" rel="noopener">get in touch with Cedar Initiative</a>.</p></li>
+        <li class="step is-now" aria-current="step"><h3>Planning</h3><p>Cedar Initiative is still planning the event. Partners can still shape the challenges; see <a class="link-u" href="#partner">how to back it</a>.</p></li>
         <li class="step"><h3>Call for teams</h3><p>Opens once dates and venue are confirmed.</p></li>
         <li class="step"><h3>The hackathon, Dhaka 2027</h3><p>Dates and format to be announced.</p></li>
       </ol>
@@ -1039,12 +1127,15 @@
         <li><a class="link" href="#breath">Your breath</a></li>
         <li><a class="link" href="#day">48 hours</a></li>
         <li><a class="link" href="#build">Problems</a></li>
+        <li><a class="link" href="#kit">Starter kit</a></li>
+        <li><a class="link" href="#partner">Partner</a></li>
         <li><a class="link" href="#plan">Plan</a></li>
       </ul>
     </nav>
     <div class="foot-src">
       <p>Air Hackathon is run by <a class="link-u" href="https://cedar-initiative.org" rel="noopener">Cedar Initiative</a> in Dhaka, Bangladesh.</p>
       <p>Air data: <a class="link-u" href="https://open-meteo.com" rel="noopener">Open-Meteo</a> (CC BY 4.0), based on Copernicus CAMS. Guideline: <a class="link-u" href="https://www.who.int/publications/i/item/9789240034228" rel="noopener">WHO Global Air Quality Guidelines, 2021</a>. Rankings: <a class="link-u" href="https://www.iqair.com/world-air-quality-report" rel="noopener">IQAir World Air Quality Report</a>. Cigarette comparison: <a class="link-u" href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence/" rel="noopener">Berkeley Earth</a>. Location lookup: OpenStreetMap Nominatim.</p>
+      <p>Street map: sensors shared through <a class="link-u" href="https://openaq.org" rel="noopener">OpenAQ</a>, ESA WorldCover 2021 and <a class="link-u" href="https://overturemaps.org" rel="noopener">Overture Maps</a>. Kiln map: Copernicus Sentinel-2 imagery and a detector trained on <a class="link-u" href="https://huggingface.co/datasets/SustainabilityLabIITGN/SentinelKilnDB" rel="noopener">SentinelKilnDB</a> (CC BY-NC 4.0, non-commercial use only).</p>
     </div>
   </div>
 </footer>
@@ -1442,10 +1533,14 @@ const Air = (() => {
   }
   function labels() {
     map.querySelectorAll('.st-lbl').forEach((el) => el.remove());
-    PLACES.forEach(([n, la, lo]) => {
+    const placed = [], first = ['Gulshan', 'Old Dhaka', 'Mirpur', 'Uttara', 'Dhanmondi', 'Motijheel'];
+    [...PLACES].sort((a, b) => (first.indexOf(b[0]) >= 0) - (first.indexOf(a[0]) >= 0) || first.indexOf(a[0]) - first.indexOf(b[0])).forEach(([n, la, lo]) => {
       const [x, y] = xy(la, lo); if (x < 0.04 || x > 0.96 || y < 0.04 || y > 0.96) return;
       const s = document.createElement('span'); s.className = 'st-lbl'; s.textContent = n;
       s.style.left = (x * 100) + '%'; s.style.top = (y * 100) + '%'; s.setAttribute('aria-hidden', 'true'); map.appendChild(s);
+      // On small maps neighbouring names collide: keep the first (larger) place, drop the later one
+      const r = s.getBoundingClientRect();
+      if (placed.some((q) => r.left < q.right + 4 && r.right > q.left - 4 && r.top < q.bottom && r.bottom > q.top)) s.remove(); else placed.push(r);
     });
   }
   function nearest(r, c) {
@@ -1804,6 +1899,7 @@ void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c); if (d > .25) disc
     { pos: '#lungs', f: () => F.RING, anchor: () => $('#lungs'), par: () => [1, .005, breath(), 2] },
     { pos: '#day', f: () => F.CHART, anchor: () => $('#day-svg'), par: () => [1, .003, 1, scrub], long: true },
     { pos: '#tabs', f: () => F.SENSE + tabIndex(), anchor: () => tabAnchors()[tabIndex()], par: () => [1, .004, 1, 2], tabs: true },
+    { pos: '#partner .grid', f: () => F.DUST, anchor: () => null, par: () => [.14, .02, 1, 2] },
     { pos: '.steps', f: () => F.Y2027, anchor: () => $('.fx-2027'), par: () => [1, .004, 1, 2] },
     { pos: '.bn', f: () => F.BANGLA, anchor: () => $('.bn'), par: () => [1, .003, 1, 2] },
   ];
@@ -2133,6 +2229,53 @@ document.documentElement.classList.add('ready');
 FX.reveal();
 
 Air.load();
+// ── Reveal cells and count up the starter-kit figures once they come into view ──
+(() => {
+  $$('.sec-head').forEach((e) => e.classList.add('reveal'));
+  const els = $$('.reveal, .steps');
+  if (!('IntersectionObserver' in window) || !els.length) { els.forEach((e) => e.classList.add('is-in')); return; }
+  const count = (el) => {
+    const to = +el.dataset.count;
+    if (!to || reduceMQ.matches || Motion.still) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.add('is-in');
+    e.target.querySelectorAll('[data-count]').forEach(count);
+  }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+})();
+// ── In-page links: sections above the target load lazily and grow the page mid-scroll,
+//    so the browser's own smooth scroll stops short. Scroll, then keep correcting until we land. ──
+(() => {
+  const go = (t) => {
+    const smooth = !reduceMQ.matches && !Motion.still;
+    t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+    let last = NaN, tries = 0;
+    const settle = () => {
+      const top = t.getBoundingClientRect().top;
+      if (Math.abs(top - last) < 1) {               // scrolling has stopped
+        const want = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        if (Math.abs(top - want) > 4 && !atEnd && tries++ < 4) t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+        else return;
+      }
+      last = top; setTimeout(settle, 160);
+    };
+    setTimeout(settle, 160);
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const h = a.getAttribute('href'); if (h.length < 2) return;
+    const t = document.getElementById(h.slice(1)); if (!t) return;
+    e.preventDefault(); history.pushState(null, '', h); go(t);
+    if (!t.matches('[tabindex], a, button, input')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
+})();
 </script>
 </body>
 </html>

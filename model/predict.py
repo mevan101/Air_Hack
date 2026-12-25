@@ -65,7 +65,10 @@ def main(out: Path) -> None:
     for f in feats:
         if f not in df:
             df[f] = np.nan
-    df["pred"] = np.clip(np.expm1(booster.predict(df[feats])), 0, 999)
+    raw = booster.predict(df[feats])
+    # Gamma models already return µg/m³; older models predicted log1p(µg/m³)
+    gamma = "objective=gamma" in booster.model_to_string(num_iteration=0)[:4000]
+    df["pred"] = np.clip(raw if gamma else np.expm1(raw), 0, 999)
 
     lats = sorted(grid["lat"].unique())
     lons = sorted(grid["lon"].unique())

@@ -139,8 +139,9 @@ Radii: `s` 6 px for small boxes, `m` 10 px for menu rows, `l` 16 px for panels a
 - **Live readings bar:** hairline cells, label in `label` style over a 15 px value, with the global Pause control at the end.
 - **Data panel:** the hairline grid described in Layout. The big AQI figure is a particle numeral in the live band colour, with a proportional 9rem DOM numeral as the fallback.
 - **Tabs:** ARIA tabs with arrow keys and Home/End. Selection is shown by `bg-raised-2` plus `ink`; on mobile, by a 2 px bottom rule. Each tab carries a title and a one-line description, never a label above it.
+- **Starter kit and partner grids:** the same hairline grid as the data panel. Kit cells lead with one large figure (a count-up when it enters view), then a title, one line of evidence and a link. Partner cells are a title and one line, and the last row carries the contact button. There are no logos, tiers or prices.
 - **Timeline:** a hairline with three markers; the current stage's marker is filled `ink`, and the rest are outlined with `ink-2` headings.
-- **Motion:** one entrance (the particles fade in and the headline rises once, ease `cubic-bezier(0.16, 1, 0.3, 1)`). The statement lights word by word with scroll; the 48-hour scrub moves a marker through 48 particle columns, one per hour. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
+- **Motion:** one entrance (the particles fade in and the headline rises once, ease `cubic-bezier(0.16, 1, 0.3, 1)`). Section heads and grid cells rise 14 px and fade in once, the first time they enter the screen, staggered by 90 ms; the plan timeline's progress line draws in. None of this runs under reduced motion or Pause. The statement lights word by word with scroll; the 48-hour scrub moves a marker through 48 particle columns, one per hour. Every other transition is ≤ 240 ms ease-out. Everything pauses with the global Pause control and starts paused under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
